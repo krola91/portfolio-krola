@@ -35,34 +35,5 @@ const ContentWrapper = showPortfolioChrome ? "main" : "div";
 		<ContentWrapper id="main-content">
 			<slot />
 		</ContentWrapper>
-
-		<script>
-			const sections = document.querySelectorAll<HTMLElement>("#main-content > section");
-
-			const revealSection = (section: HTMLElement) => {
-				section.classList.add("is-visible");
-			};
-
-			if ("IntersectionObserver" in window) {
-				const observer = new IntersectionObserver(
-					(entries) => {
-						entries.forEach((entry) => {
-							if (entry.isIntersecting) {
-								revealSection(entry.target as HTMLElement);
-								observer.unobserve(entry.target);
-							}
-						});
-					},
-					{ threshold: 0.12 },
-				);
-
-				sections.forEach((section) => {
-					section.classList.add("scroll-reveal-ready");
-					observer.observe(section);
-				});
-			} else {
-				sections.forEach(revealSection);
-			}
-		</script>
 	</body>
 </html>

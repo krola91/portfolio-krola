@@ -1,527 +1,834 @@
 ---
-const capabilities = [
-	{ index: "01", label: "Vulnerability intelligence" },
-	{ index: "02", label: "Threat actor tracking" },
-	{ index: "03", label: "Geopolitics & malware analysis" },
+import kev from "../../data/cyber/generated/cisa-kev.json";
+import geoSummary from "../../data/cyber/geopolitical-risk/generated/summary.json";
+import { ACTORS } from "../../data/cyber/threat-actors/actors";
+import { MALWARE_CASES } from "../../data/cyber/malware-analysis/cases";
+
+const format = (value: number) => value.toLocaleString("en-US");
+const synced = kev.metadata.syncedAt.slice(0, 10);
+
+const modules = [
+	{
+		key: "vulnerabilities",
+		index: "01",
+		label: "Vulnerability intelligence",
+		value: kev.metadata.validCount,
+		unit: "KEV records",
+		detail: `of ${format(kev.metadata.declaredCount)} · catalog ${kev.metadata.catalogVersion}`,
+		glyph: "shield",
+	},
+	{
+		key: "actors",
+		index: "02",
+		label: "Threat actor tracking",
+		value: ACTORS.length,
+		unit: "Sourced dossiers",
+		detail: "Public indictments & notices",
+		glyph: "target",
+	},
+	{
+		key: "geopolitics",
+		index: "03",
+		label: "Geopolitical risk",
+		value: geoSummary.globalIncidentCount,
+		unit: `Incidents · ${geoSummary.coverage.year}`,
+		detail: "Documented country exposure",
+		glyph: "globe",
+	},
+	{
+		key: "malware",
+		index: "04",
+		label: "Malware analysis",
+		value: MALWARE_CASES.length,
+		unit: "Landmark cases",
+		detail: "Curated malware atlas",
+		glyph: "virus",
+	},
+];
+
+const specimens = MALWARE_CASES.map((item) => ({
+	id: item.id,
+	name: item.name,
+	category: item.category,
+	src: `/images/cyber/malware-analysis/specimens/${item.id}.webp`,
+}));
+
+const scope = [
+	{ label: "VULN", x: 68, y: 30 },
+	{ label: "ACTORS", x: 30, y: 36 },
+	{ label: "GEO", x: 36, y: 70 },
+	{ label: "MALWARE", x: 70, y: 66 },
 ];
 ---
 
-<section id="the-lab" class="lab-section" aria-labelledby="lab-title">
-	<div class="lab-container">
-		<header class="lab-section-header">
-			<h2 id="lab-title" class="lab-section-title">
-				<span>/03</span>
-				THE-LAB
-			</h2>
-
-			<p class="lab-section-status">
-				<span aria-hidden="true"></span>
-				Cybersecurity research project
-			</p>
+<section id="the-lab" class="lab" aria-labelledby="lab-title">
+	<div class="lab__shell">
+		<header class="hud-head lab-head" data-hud-head>
+			<span class="hud-head__index" aria-hidden="true">03</span>
+			<div>
+				<p class="hud-head__kicker hud-label">/03 — Cybersecurity research</p>
+				<h2 id="lab-title" class="hud-head__title">The <em>Lab</em></h2>
+			</div>
+			<p class="hud-head__tag hud-label"><span class="hud-dot" aria-hidden="true"></span> EXP_01 online</p>
+			<span class="hud-head__rule" aria-hidden="true"></span>
 		</header>
 
-		<article class="lab-project" aria-labelledby="lab-project-title">
-			<div class="lab-copy">
-				<div class="lab-meta" aria-label="Project metadata">
+		<div class="console" data-console>
+			<!-- Briefing -->
+			<article class="tile tile--brief" aria-labelledby="lab-project-title">
+				<div class="tile__bar hud-label">
 					<span>EXP_01</span>
-					<span>CYBER THREAT INTELLIGENCE</span>
+					<span>Cyber threat intelligence</span>
 				</div>
-
-				<p class="lab-eyebrow">Independent research platform</p>
-
-				<h3 id="lab-project-title">
-					Cyber
-					<span>Intelligence</span>
-					Observatory
+				<p class="brief__eyebrow hud-label">Independent research platform</p>
+				<h3 id="lab-project-title" class="brief__title">
+					Cyber <span>Intelligence</span> Observatory
 				</h3>
-
-				<p class="lab-description">
+				<p class="brief__text">
 					An independent cybersecurity research platform bringing together known exploited vulnerabilities, threat actor dossiers, historical geopolitical exposure, and landmark malware analysis. Explore sourced evidence and technical context across four interconnected modules.
 				</p>
-
-				<dl class="lab-capabilities">
-					{capabilities.map((capability) => (
-						<div>
-							<dt>{capability.index}</dt>
-							<dd>{capability.label}</dd>
-						</div>
-					))}
-				</dl>
-
-				<div class="lab-action-row">
+				<div class="brief__actions">
 					<a class="terminal-button" href="/cyber-observatory">
 						<span class="terminal-button__face"><span aria-hidden="true">&gt;_</span> Explore observatory</span>
 					</a>
-
-					<span class="lab-build-id">KROLA LAB</span>
+					<span class="hud-chip">Krola lab</span>
 				</div>
-			</div>
+			</article>
 
-			<figure class="lab-visual">
-				<figcaption class="lab-visual-header">
-					<span>CYBER OBSERVATORY / DASHBOARD</span>
-					<span class="lab-live-status">Platform preview</span>
+			<!-- Monitor -->
+			<figure class="tile tile--monitor">
+				<figcaption class="tile__bar hud-label">
+					<span>Cyber observatory / dashboard</span>
+					<span class="monitor__live"><span aria-hidden="true"></span> Platform preview</span>
 				</figcaption>
-
-				<div class="lab-dashboard-frame">
-					<div class="lab-dashboard-screen">
+				<div class="monitor__stage">
+					<div class="monitor__screen">
 						<img
 							alt="Cyber Intelligence Observatory dashboard showing known exploited vulnerabilities"
-							class="lab-image lab-image-main"
 							decoding="async"
 							height="768"
 							loading="lazy"
 							src="/sources/cyber-intelligence-observatory.webp"
 							width="1376"
 						/>
-						<img
-							alt=""
-							aria-hidden="true"
-							class="lab-image lab-image-glitch"
-							height="768"
-							src="/sources/cyber-intelligence-observatory.webp"
-							width="1376"
-						/>
+						<span class="monitor__sweep" aria-hidden="true"></span>
+						<span class="monitor__glare" aria-hidden="true"></span>
 					</div>
 				</div>
+				<dl class="monitor__meta hud-label">
+					<div><dt>Source</dt><dd>CISA KEV</dd></div>
+					<div><dt>Catalog</dt><dd>{kev.metadata.catalogVersion}</dd></div>
+					<div><dt>Synced</dt><dd>{synced}</dd></div>
+					<div><dt>Integrity</dt><dd class="is-ok">{kev.metadata.integrity}</dd></div>
+				</dl>
+			</figure>
 
-				<div class="lab-telemetry" aria-label="Observatory coverage">
-					<span>VULNERABILITIES / CISA KEV</span>
-					<span>ACTORS / SOURCED DOSSIERS</span>
-					<span>GEOPOLITICS / MALWARE</span>
+			<!-- Modules with real figures from the observatory datasets -->
+			<ul class="modules" aria-label="Observatory modules">
+				{modules.map((module) => (
+					<li>
+						<a class="tile module" href={`/cyber-observatory#${module.key}`}>
+							<span class="module__top">
+								<span class="module__index hud-label">{module.index}</span>
+								<svg class="module__glyph" viewBox="0 0 32 32" aria-hidden="true">
+									{module.glyph === "shield" && <><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z" /><path d="M16 10v8M16 21.5v.5" /></>}
+									{module.glyph === "target" && <><circle cx="16" cy="12" r="5" /><path d="M7 28c1-6 5-9 9-9s8 3 9 9" /><path d="M16 1v4M27 12h4M1 12h4" /></>}
+									{module.glyph === "globe" && <><circle cx="16" cy="16" r="12" /><ellipse cx="16" cy="16" rx="5" ry="12" /><path d="M4 16h24M6 9h20M6 23h20" /></>}
+									{module.glyph === "virus" && <><circle cx="16" cy="16" r="7" /><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l3.5 3.5M22.5 22.5L26 26M26 6l-3.5 3.5M9.5 22.5L6 26" /><circle cx="14" cy="14" r="1.5" /><circle cx="18.5" cy="18" r="1" /></>}
+								</svg>
+							</span>
+							<span class="module__value" data-count={module.value}>{format(module.value)}</span>
+							<span class="module__unit hud-label">{module.unit}</span>
+							<span class="module__label">{module.label}</span>
+							<span class="module__detail hud-label">{module.detail}</span>
+							<span class="module__go" aria-hidden="true">↗</span>
+						</a>
+					</li>
+				))}
+			</ul>
+
+			<!-- Specimen archive: dithered malware specimens from the atlas -->
+			<section class="tile tile--archive" aria-labelledby="lab-archive-title">
+				<div class="tile__bar hud-label">
+					<span id="lab-archive-title">Malware atlas // specimens</span>
+					<span class="hud-chip">{String(specimens.length).padStart(2, "0")} cases</span>
+				</div>
+				<div class="archive__viewport">
+					<div class="archive__track">
+						{[0, 1].map((copy) => (
+							<ul class="archive__list" aria-hidden={copy === 1 ? "true" : undefined}>
+								{specimens.map((item, index) => (
+									<li class="specimen">
+										<a href={`/cyber-observatory#malware/${item.id}`} tabindex={copy === 1 ? -1 : undefined}>
+											<span class="specimen__frame">
+												<img alt="" decoding="async" height="900" loading="lazy" src={item.src} width="720" />
+												<span class="specimen__index hud-label">{String(index + 1).padStart(2, "0")}</span>
+											</span>
+											<span class="specimen__name">{item.name}</span>
+											<span class="specimen__cat hud-label">{item.category}</span>
+										</a>
+									</li>
+								))}
+							</ul>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<!-- Module scope radar (decorative) -->
+			<figure class="tile tile--radar" aria-hidden="true">
+				<figcaption class="tile__bar hud-label">
+					<span>Module scope</span>
+					<span class="radar__note">Visual</span>
+				</figcaption>
+				<div class="radar">
+					<svg class="radar__grid" viewBox="0 0 200 200">
+						<circle cx="100" cy="100" r="96" />
+						<circle cx="100" cy="100" r="70" />
+						<circle cx="100" cy="100" r="44" />
+						<circle cx="100" cy="100" r="18" />
+						<path d="M100 2v196M2 100h196M31 31l138 138M169 31L31 169" />
+					</svg>
+					<span class="radar__sweep"></span>
+					{scope.map((blip, index) => (
+						<span class="radar__blip" style={`--x:${blip.x}%;--y:${blip.y}%;--d:${index * 0.9}s`}>
+							<i></i><b class="hud-label">{blip.label}</b>
+						</span>
+					))}
 				</div>
 			</figure>
-		</article>
+		</div>
 	</div>
 </section>
 
-<style>
-	.lab-section {
-		--lab-bg: var(--color-section-surface);
-		--lab-surface: #0c0f0d;
-		--lab-elevated: #141815;
-		--lab-text: var(--color-grey);
-		--lab-muted: rgb(226 226 228 / 62%);
-		--lab-faint: rgb(226 226 228 / 10%);
-		--lab-border: rgb(226 226 228 / 22%);
-		--lab-border-strong: rgb(226 226 228 / 42%);
-		--lab-accent: var(--color-electric-lime);
-		--lab-blue: var(--color-super-light-blue);
+<script>
+	import { gsap } from "gsap";
+	import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-		padding: clamp(2.5rem, 4vw, 4rem) clamp(1.25rem, 3vw, 3rem);
-		background: var(--lab-bg);
-		border-block: 1px solid var(--lab-border);
+	gsap.registerPlugin(ScrollTrigger);
+
+	const lab = document.querySelector<HTMLElement>("#the-lab");
+
+	if (lab) {
+		const media = gsap.matchMedia();
+		media.add("(prefers-reduced-motion: no-preference)", () => {
+			const counters = [...lab.querySelectorAll<HTMLElement>("[data-count]")];
+			ScrollTrigger.create({
+				trigger: lab.querySelector(".modules"),
+				start: "top 85%",
+				once: true,
+				onEnter: () => {
+					counters.forEach((counter, index) => {
+						const target = Number(counter.dataset.count);
+						const state = { value: 0 };
+						gsap.to(state, {
+							value: target,
+							duration: 1.6,
+							delay: index * 0.12,
+							ease: "power3.out",
+							onUpdate: () => { counter.textContent = Math.round(state.value).toLocaleString("en-US"); },
+						});
+					});
+				},
+			});
+
+			gsap.from(lab.querySelectorAll("[data-console] > *, .modules > li"), {
+				y: 50,
+				autoAlpha: 0,
+				duration: 0.8,
+				ease: "power3.out",
+				stagger: 0.08,
+				clearProps: "transform,opacity,visibility",
+				scrollTrigger: { trigger: lab.querySelector("[data-console]"), start: "top 82%", once: true },
+			});
+		}, lab);
+		window.addEventListener("pagehide", () => media.revert(), { once: true });
+	}
+</script>
+
+<style>
+	.lab {
+		position: relative;
+		overflow: clip;
+		padding: clamp(4rem, 7vw, 6.5rem) clamp(1.25rem, 4vw, 4rem);
+		background:
+			linear-gradient(rgb(255 61 187 / 5%) 1px, transparent 1px) 0 0 / 40px 40px,
+			linear-gradient(90deg, rgb(255 61 187 / 5%) 1px, transparent 1px) 0 0 / 40px 40px,
+			radial-gradient(ellipse 50% 50% at 85% 20%, rgb(255 61 187 / 14%), transparent 70%),
+			radial-gradient(ellipse 50% 60% at 10% 90%, rgb(193 250 11 / 7%), transparent 70%),
+			#08070d;
+		border-top: 2px solid var(--color-electric-lime);
+		box-shadow: 0 -30px 60px rgb(1 2 7 / 60%);
 	}
 
-	.lab-container {
-		width: 100%;
-		max-width: 1600px;
+	.lab__shell {
+		width: min(100%, 1600px);
 		margin-inline: auto;
 	}
 
-	.lab-section-header {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 1.5rem;
-		margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem);
+	@media (min-width: 1024px) {
+		.lab__shell {
+			padding-right: clamp(1rem, 3vw, 3rem);
+		}
 	}
 
-	.lab-section-title {
-		display: flex;
-		align-items: baseline;
-		gap: 1rem;
-		margin: 0;
-		color: var(--lab-text);
-		font-family: var(--font-title);
-		font-size: clamp(1.25rem, 2vw, 1.75rem);
-		font-weight: 400;
-		line-height: 1;
-		letter-spacing: 0.08em;
+	.lab-head .hud-head__title em {
+		color: transparent;
+		-webkit-text-stroke: 1.5px var(--color-electric-lime);
 	}
 
-	.lab-section-title span {
-		color: var(--color-signal-blue);
-	}
-
-	.lab-section-status,
-	.lab-meta,
-	.lab-eyebrow,
-	.lab-build-id,
-	.lab-visual-header,
-	.lab-telemetry {
-		font-family: var(--font-accent);
-		font-size: 0.75rem;
-		font-weight: 500;
-		line-height: 1.3;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-	}
-
-	.lab-section-status {
-		display: flex;
-		align-items: center;
-		gap: 0.65rem;
-		margin: 0;
-		color: var(--lab-muted);
-	}
-
-	.lab-section-status span {
-		width: 0.45rem;
-		height: 0.45rem;
-		background: var(--lab-accent);
-		box-shadow: 0 0 12px rgb(193 250 11 / 38%);
-	}
-
-	.lab-project {
-		position: relative;
+	/* ---------- console grid ---------- */
+	.console {
 		display: grid;
-		min-width: 0;
-		overflow: clip;
-		background-color: var(--lab-surface);
-		background-image:
-			linear-gradient(var(--lab-faint) 1px, transparent 1px),
-			linear-gradient(90deg, var(--lab-faint) 1px, transparent 1px);
-		background-size: 40px 40px;
-		border: 1px solid var(--lab-border);
-		box-shadow: 0 18px 48px rgb(0 0 0 / 24%);
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 0.75rem;
+		margin-top: clamp(1.75rem, 3vw, 2.75rem);
 	}
 
-	.lab-project::before,
-	.lab-project::after {
+	.tile {
+		--cut: 16px;
+		position: relative;
+		min-width: 0;
+		background: #0e0d16;
+		clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+	}
+
+	.tile::after {
 		position: absolute;
-		z-index: 10;
-		width: 20px;
-		height: 20px;
+		inset: 0;
+		border: 1px solid var(--hud-line-strong);
 		content: "";
 		pointer-events: none;
 	}
 
-	.lab-project::before {
-		top: -1px;
-		left: -1px;
-		border-top: 2px solid var(--lab-accent);
-		border-left: 2px solid var(--lab-accent);
-	}
-
-	.lab-project::after {
-		right: -1px;
-		bottom: -1px;
-		border-right: 2px solid var(--lab-accent);
-		border-bottom: 2px solid var(--lab-accent);
-	}
-
-	.lab-copy {
-		position: relative;
-		z-index: 2;
+	.tile__bar {
 		display: flex;
-		min-width: 0;
-		flex-direction: column;
-		justify-content: center;
-		padding: clamp(1.5rem, 3vw, 3.25rem);
-		background: rgb(12 15 13 / 92%);
-		border-bottom: 1px solid var(--lab-border);
-	}
-
-	.lab-meta {
-		display: flex;
+		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		padding-bottom: 0.85rem;
-		color: var(--lab-muted);
-		border-bottom: 1px solid var(--lab-border);
+		padding: 0.85rem 1.1rem;
+		border-bottom: 1px solid var(--hud-line);
+		color: rgb(226 226 228 / 62%);
 	}
 
-	.lab-meta span:first-child,
-	.lab-eyebrow {
-		color: var(--lab-accent);
+	.tile__bar > span:first-child {
+		color: var(--color-electric-lime);
 	}
 
-	.lab-eyebrow {
-		margin: clamp(1.5rem, 2.5vw, 2.5rem) 0 0;
+	/* ---------- briefing ---------- */
+	.tile--brief {
+		display: flex;
+		grid-column: span 5;
+		flex-direction: column;
+		background:
+			linear-gradient(160deg, rgb(255 61 187 / 10%), transparent 45%),
+			#0e0d16;
 	}
 
-	.lab-copy h3 {
-		max-width: 11ch;
-		margin: 0.75rem 0 0;
-		color: var(--lab-text);
+	.brief__eyebrow {
+		margin: clamp(1.25rem, 2.5vw, 2rem) 1.4rem 0;
+		color: var(--color-plasma);
+	}
+
+	.brief__title {
+		margin: 0.75rem 1.4rem 0;
+		color: #fff;
 		font-family: var(--font-title);
-		font-size: clamp(2rem, 3.4vw, 4.25rem);
-		font-weight: 800;
-		line-height: 0.96;
+		font-size: clamp(2rem, 3.4vw, 3.6rem);
+		font-weight: 900;
+		line-height: 0.92;
 		letter-spacing: -0.045em;
 		text-transform: uppercase;
-		text-wrap: balance;
 	}
 
-	.lab-copy h3 span {
+	.brief__title span {
 		display: block;
-		color: var(--lab-accent);
+		color: var(--color-electric-lime);
 	}
 
-	.lab-description {
-		max-width: 34rem;
-		margin: clamp(1.25rem, 2vw, 2rem) 0 0;
-		color: var(--lab-muted);
-		font-family: var(--font-body);
-		font-size: clamp(1rem, 1.05vw, 1.0625rem);
-		font-weight: 400;
+	.brief__text {
+		max-width: 36rem;
+		margin: 1.25rem 1.4rem 0;
+		color: rgb(226 226 228 / 70%);
 		line-height: 1.65;
 	}
 
-	.lab-capabilities {
-		display: grid;
-		margin: clamp(1.5rem, 2.5vw, 2.5rem) 0 0;
-		border-top: 1px solid var(--lab-border);
-	}
-
-	.lab-capabilities div {
-		display: grid;
-		grid-template-columns: 2.25rem minmax(0, 1fr);
-		align-items: center;
-		min-height: 2.25rem;
-		border-bottom: 1px solid var(--lab-border);
-	}
-
-	.lab-capabilities dt,
-	.lab-capabilities dd {
-		margin: 0;
-		font-family: var(--font-accent);
-		font-size: 0.78rem;
-		font-weight: 500;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-	}
-
-	.lab-capabilities dt {
-		color: var(--lab-accent);
-	}
-
-	.lab-capabilities dd,
-	.lab-build-id {
-		color: var(--lab-muted);
-	}
-
-	.lab-action-row {
+	.brief__actions {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		margin-top: clamp(1.5rem, 2.5vw, 2.5rem);
+		margin: auto 1.4rem 1.4rem;
+		padding-top: 1.5rem;
 	}
 
-
-
-
-
-	.lab-visual {
-		position: relative;
-		z-index: 1;
+	/* ---------- monitor ---------- */
+	.tile--monitor {
 		display: flex;
-		min-width: 0;
-		min-height: 25rem;
+		grid-column: span 7;
 		flex-direction: column;
 		margin: 0;
-		padding: clamp(1rem, 2vw, 1.75rem);
-		background: radial-gradient(circle at 50% 50%, rgb(25 64 247 / 15%), transparent 48%), var(--lab-elevated);
 	}
 
-	.lab-visual-header,
-	.lab-telemetry {
-		display: flex;
+	.monitor__live {
+		display: inline-flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		color: var(--lab-muted);
+		gap: 0.5rem;
+		color: var(--color-plasma);
 	}
 
-	.lab-visual-header {
-		padding-bottom: 0.85rem;
-		border-bottom: 1px solid var(--lab-border);
+	.monitor__live span {
+		width: 0.45rem;
+		height: 0.45rem;
+		border-radius: 50%;
+		background: var(--color-plasma);
+		box-shadow: 0 0 10px var(--color-plasma);
+		animation: hud-blink 1.2s steps(2, jump-none) infinite;
 	}
 
-	.lab-live-status {
-		position: relative;
-		padding-left: 0.85rem;
-		color: var(--lab-accent);
-	}
-
-	.lab-live-status::before {
-		position: absolute;
-		top: 50%;
-		left: 0;
-		width: 0.38rem;
-		height: 0.38rem;
-		background: var(--lab-accent);
-		content: "";
-		transform: translateY(-50%);
-	}
-
-	.lab-dashboard-frame {
-		position: relative;
+	.monitor__stage {
 		display: grid;
-		min-height: 0;
 		flex: 1;
 		place-items: center;
-		padding: clamp(1.25rem, 2.5vw, 2.5rem);
+		padding: clamp(1.25rem, 3vw, 2.5rem);
+		perspective: 1400px;
+		background: radial-gradient(ellipse at 50% 60%, rgb(25 64 247 / 22%), transparent 65%);
 	}
 
-	.lab-dashboard-frame::before,
-	.lab-dashboard-frame::after {
-		position: absolute;
-		width: 18px;
-		height: 18px;
-		content: "";
-		pointer-events: none;
-	}
-
-	.lab-dashboard-frame::before {
-		top: 1rem;
-		left: 0;
-		border-top: 1px solid var(--lab-blue);
-		border-left: 1px solid var(--lab-blue);
-	}
-
-	.lab-dashboard-frame::after {
-		right: 0;
-		bottom: 1rem;
-		border-right: 1px solid var(--lab-blue);
-		border-bottom: 1px solid var(--lab-blue);
-	}
-
-	.lab-dashboard-screen {
+	.monitor__screen {
 		position: relative;
 		width: 100%;
-		max-width: 900px;
 		aspect-ratio: 1376 / 768;
 		overflow: hidden;
-		background: #070908;
-		border: 1px solid var(--lab-border-strong);
-		box-shadow: 14px 16px 0 rgb(1 2 7 / 34%), 0 0 28px rgb(25 64 247 / 12%);
+		border: 1px solid rgb(226 226 228 / 40%);
+		box-shadow:
+			-24px 30px 0 rgb(255 61 187 / 10%),
+			0 40px 80px rgb(0 0 0 / 60%),
+			0 0 40px rgb(25 64 247 / 20%);
+		transform: rotateY(-9deg) rotateX(5deg);
+		transition: transform 700ms var(--hud-ease);
 	}
 
-	.lab-dashboard-screen::after {
-		position: absolute;
-		inset: 0;
-		background: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(1 2 7 / 12%) 3px 4px);
-		content: "";
-		pointer-events: none;
+	.tile--monitor:hover .monitor__screen {
+		transform: none;
 	}
 
-	.lab-image {
-		position: absolute;
-		inset: 0;
+	.monitor__screen img {
 		display: block;
 		width: 100%;
 		height: 100%;
-		object-fit: contain;
-		object-position: center;
+		object-fit: cover;
 	}
 
-	.lab-image-main {
-		transition: filter 220ms ease, transform 220ms ease;
-	}
-
-	.lab-image-glitch {
-		opacity: 0;
-		filter: contrast(1.35) brightness(1.25) hue-rotate(52deg);
+	.monitor__sweep {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(90deg, transparent 0%, rgb(193 250 11 / 0%) 70%, rgb(193 250 11 / 28%) 98%, var(--color-electric-lime) 100%) -100% 0 / 45% 100% no-repeat;
 		mix-blend-mode: screen;
+		animation: monitor-sweep 5.5s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+	}
+
+	.monitor__glare {
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(115deg, rgb(255 255 255 / 10%) 0 20%, transparent 35%),
+			repeating-linear-gradient(to bottom, transparent 0 3px, rgb(1 2 7 / 14%) 3px 4px);
 		pointer-events: none;
 	}
 
-	.lab-visual:hover .lab-image-main {
-		filter: contrast(1.08) saturate(1.12);
-		transform: scale(1.012);
+	.monitor__meta {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin: 0;
+		border-top: 1px solid var(--hud-line);
 	}
 
-	.lab-visual:hover .lab-image-glitch {
-		animation: lab-glitch 680ms steps(1, end) 1;
+	.monitor__meta div {
+		padding: 0.75rem 1.1rem;
 	}
 
-	.lab-telemetry {
-		padding-top: 0.85rem;
-		border-top: 1px solid var(--lab-border);
+	.monitor__meta div + div {
+		border-left: 1px solid var(--hud-line);
 	}
 
-	@keyframes lab-glitch {
-		0%, 100% {
-			clip-path: inset(0);
-			opacity: 0;
-			transform: translateX(0);
-		}
-		14% {
-			clip-path: inset(12% 0 66% 0);
-			opacity: 0.62;
-			transform: translateX(9px);
-		}
-		29% {
-			clip-path: inset(58% 0 20% 0);
-			opacity: 0.4;
-			transform: translateX(-7px);
-		}
-		43% {
-			clip-path: inset(31% 0 48% 0);
-			opacity: 0.72;
-			transform: translateX(5px);
-		}
-		58% {
-			clip-path: inset(76% 0 8% 0);
-			opacity: 0.34;
-			transform: translateX(-4px);
-		}
+	.monitor__meta dt {
+		color: rgb(226 226 228 / 50%);
+		font-size: 0.66rem;
 	}
 
-	@media (min-width: 1024px) {
-		.lab-project {
-			grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
-			min-height: clamp(30rem, 34vw, 34rem);
-		}
-
-		.lab-copy {
-			border-right: 1px solid var(--lab-border);
-			border-bottom: 0;
-		}
-
-		.lab-copy h3 {
-			font-size: clamp(1.95rem, 3vw, 3.25rem);
-		}
+	.monitor__meta dd {
+		margin: 0.25rem 0 0;
+		color: #fff;
 	}
 
-	@media (max-width: 767px) {
-		.lab-section-header,
-		.lab-telemetry {
-			align-items: flex-start;
-			flex-direction: column;
+	.monitor__meta .is-ok {
+		color: var(--color-electric-lime);
+	}
+
+	@keyframes monitor-sweep {
+		0% { background-position: -100% 0; }
+		55%, 100% { background-position: 260% 0; }
+	}
+
+	/* ---------- modules ---------- */
+	.modules {
+		display: grid;
+		grid-column: 1 / -1;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.module {
+		display: grid;
+		height: 100%;
+		align-content: start;
+		gap: 0.35rem;
+		padding: 1.1rem 1.2rem 1.25rem;
+		color: var(--color-grey);
+		text-decoration: none;
+		transition: background-color 250ms ease, transform 250ms var(--hud-ease);
+	}
+
+	.module::before {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 3px;
+		background: var(--color-plasma);
+		content: "";
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 400ms var(--hud-ease);
+	}
+
+	.module:hover {
+		background: #15111f;
+		transform: translateY(-3px);
+	}
+
+	.module:hover::before,
+	.module:focus-visible::before {
+		transform: scaleX(1);
+	}
+
+	.module:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: -4px;
+	}
+
+	.module__top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 0.6rem;
+	}
+
+	.module__index {
+		color: var(--color-plasma);
+		font-weight: 700;
+	}
+
+	.module__glyph {
+		width: 2rem;
+		height: 2rem;
+		fill: none;
+		stroke: var(--color-grey);
+		stroke-width: 1.4;
+		stroke-linecap: round;
+		transition: stroke 250ms ease;
+	}
+
+	.module:hover .module__glyph {
+		stroke: var(--color-electric-lime);
+	}
+
+	.module__value {
+		color: var(--color-electric-lime);
+		font-family: var(--font-title);
+		font-size: clamp(2.4rem, 3.6vw, 3.6rem);
+		font-weight: 900;
+		line-height: 0.9;
+		letter-spacing: -0.04em;
+		font-variant-numeric: tabular-nums;
+		text-shadow: 0 0 24px rgb(193 250 11 / 25%);
+	}
+
+	.module__unit {
+		color: #fff;
+	}
+
+	.module__label {
+		margin-top: 0.6rem;
+		padding-top: 0.6rem;
+		border-top: 1px solid var(--hud-line);
+		color: #fff;
+		font-family: var(--font-title);
+		font-size: 0.95rem;
+		font-weight: 800;
+		text-transform: uppercase;
+	}
+
+	.module__detail {
+		color: rgb(226 226 228 / 55%);
+		font-size: 0.68rem;
+	}
+
+	.module__go {
+		position: absolute;
+		right: 1.1rem;
+		bottom: 1rem;
+		color: var(--color-plasma);
+		font-size: 1.2rem;
+		transition: transform 250ms var(--hud-ease);
+	}
+
+	.module:hover .module__go {
+		transform: translate(3px, -3px);
+	}
+
+	/* ---------- specimen archive ---------- */
+	.tile--archive {
+		grid-column: span 8;
+	}
+
+	.archive__viewport {
+		overflow: hidden;
+		padding: 1.1rem 0 1.25rem;
+		mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+	}
+
+	.archive__track {
+		display: flex;
+		width: max-content;
+		animation: archive-roll 48s linear infinite;
+	}
+
+	.tile--archive:hover .archive__track,
+	.archive__track:focus-within {
+		animation-play-state: paused;
+	}
+
+	.archive__list {
+		display: flex;
+		gap: 0.75rem;
+		margin: 0;
+		padding: 0 0.75rem 0 0;
+		list-style: none;
+	}
+
+	.specimen a {
+		display: grid;
+		width: clamp(8rem, 10vw, 10rem);
+		gap: 0.35rem;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.specimen__frame {
+		position: relative;
+		aspect-ratio: 4 / 5;
+		overflow: hidden;
+		border: 1px solid var(--hud-line-strong);
+		background: #000;
+	}
+
+	.specimen__frame img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		image-rendering: pixelated;
+		transition: transform 500ms var(--hud-ease), filter 300ms ease;
+	}
+
+	.specimen a:hover img,
+	.specimen a:focus-visible img {
+		filter: drop-shadow(0 0 8px rgb(193 250 11 / 40%));
+		transform: scale(1.06);
+	}
+
+	.specimen a:hover .specimen__frame,
+	.specimen a:focus-visible .specimen__frame {
+		border-color: var(--color-plasma);
+	}
+
+	.specimen a:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 3px;
+	}
+
+	.specimen__index {
+		position: absolute;
+		top: 0.4rem;
+		left: 0.4rem;
+		padding: 0.1rem 0.3rem;
+		color: #000;
+		background: var(--color-electric-lime);
+		font-size: 0.62rem;
+		font-weight: 700;
+	}
+
+	.specimen__name {
+		color: #fff;
+		font-family: var(--font-title);
+		font-size: 0.85rem;
+		font-weight: 800;
+		text-transform: uppercase;
+	}
+
+	.specimen__cat {
+		overflow: hidden;
+		color: rgb(226 226 228 / 55%);
+		font-size: 0.62rem;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	@keyframes archive-roll {
+		to { transform: translateX(-50%); }
+	}
+
+	/* ---------- radar ---------- */
+	.tile--radar {
+		display: flex;
+		grid-column: span 4;
+		flex-direction: column;
+		margin: 0;
+	}
+
+	.radar__note {
+		color: rgb(226 226 228 / 45%);
+	}
+
+	.radar {
+		position: relative;
+		width: min(78%, 17rem);
+		aspect-ratio: 1;
+		margin: auto;
+		padding: 1rem 0;
+	}
+
+	.radar__grid {
+		position: absolute;
+		inset: 0;
+		fill: none;
+		stroke: rgb(226 226 228 / 20%);
+		stroke-width: 0.8;
+	}
+
+	.radar__grid circle:first-child {
+		stroke: rgb(255 61 187 / 55%);
+	}
+
+	.radar__sweep {
+		position: absolute;
+		inset: 2%;
+		border-radius: 50%;
+		background: conic-gradient(from 0deg, rgb(193 250 11 / 40%), rgb(193 250 11 / 0%) 22%, transparent 100%);
+		animation: radar-spin 3.6s linear infinite;
+	}
+
+	.radar__blip {
+		position: absolute;
+		top: var(--y);
+		left: var(--x);
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		transform: translate(-4px, -4px);
+	}
+
+	.radar__blip i {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--color-plasma);
+		box-shadow: 0 0 10px var(--color-plasma);
+		animation: blip 3.6s ease-out var(--d) infinite;
+	}
+
+	.radar__blip b {
+		color: #ffd2ef;
+		font-size: 0.6rem;
+		font-weight: 600;
+	}
+
+	@keyframes radar-spin {
+		to { transform: rotate(360deg); }
+	}
+
+	@keyframes blip {
+		0%, 100% { opacity: 0.35; transform: scale(1); }
+		8% { opacity: 1; transform: scale(1.8); }
+		30% { opacity: 0.8; transform: scale(1); }
+	}
+
+	/* ---------- responsive ---------- */
+	@media (max-width: 1199px) {
+		.tile--brief,
+		.tile--monitor,
+		.tile--archive {
+			grid-column: 1 / -1;
 		}
 
-		.lab-section-status {
+		.tile--radar {
 			display: none;
 		}
 
-		.lab-copy h3 {
-			max-width: 12ch;
+		.modules {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 639px) {
+		.modules {
+			grid-template-columns: minmax(0, 1fr);
 		}
 
-		.lab-build-id {
-			display: none;
+		.monitor__meta {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
-		.lab-visual {
-			min-height: 22rem;
+		.monitor__meta div:nth-child(3) {
+			border-left: 0;
 		}
 
-		.lab-dashboard-frame {
-			padding-inline: 0;
+		.monitor__meta div:nth-child(n + 3) {
+			border-top: 1px solid var(--hud-line);
+		}
+
+		.monitor__screen {
+			transform: none;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.lab-image-main {
-			transition: none;
+		.monitor__live span,
+		.monitor__sweep,
+		.radar__sweep,
+		.radar__blip i {
+			animation: none;
 		}
 
-		.lab-visual:hover .lab-image-glitch {
+		.archive__track {
 			animation: none;
+		}
+
+		.archive__viewport {
+			overflow-x: auto;
+		}
+
+		.monitor__screen,
+		.module,
+		.module__go,
+		.specimen__frame img {
+			transition: none;
 		}
 	}
 </style>

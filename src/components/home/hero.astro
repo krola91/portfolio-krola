@@ -1,298 +1,986 @@
-<section id="hero" class="hero relative isolate min-h-[100svh] overflow-hidden">
-	<video
-		aria-hidden="true"
-		autoplay
-		class="absolute inset-0 -z-20 size-full object-cover"
-		disablepictureinpicture
-		loop
-		muted
-		playsinline
-		preload="metadata"
-		tabindex="-1"
-	>
-		<source src="/sources/background_hero.mp4" type="video/mp4" />
-	</video>
+---
+const CENTER = 300;
+const polar = (radius: number, angle: number) => {
+	const radians = ((angle - 90) * Math.PI) / 180;
+	return [CENTER + radius * Math.cos(radians), CENTER + radius * Math.sin(radians)].map((value) => value.toFixed(2));
+};
+const arc = (radius: number, from: number, to: number) => {
+	const [x0, y0] = polar(radius, from);
+	const [x1, y1] = polar(radius, to);
+	return `M${x0} ${y0} A${radius} ${radius} 0 ${to - from > 180 ? 1 : 0} 1 ${x1} ${y1}`;
+};
 
-	<div aria-hidden="true" class="absolute inset-0 -z-10 bg-dark/10"></div>
+const ticks = Array.from({ length: 90 }, (_, index) => {
+	const angle = index * 4;
+	const major = angle % 30 === 0;
+	const [x1, y1] = polar(major ? 274 : 282, angle);
+	const [x2, y2] = polar(292, angle);
+	return { x1, y1, x2, y2, major };
+});
 
-	<div class="relative z-10 grid min-h-[100svh] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-		<div class="flex min-h-[56svh] items-center bg-dark/20 px-6 pb-5 pt-20 sm:px-10 md:min-h-[100svh] md:px-[clamp(2rem,5vw,6rem)] md:pb-5 md:pt-16">
-			<div class="w-full max-w-[30rem]">
-				<div class="relative">
-					<h1 class="font-title text-[clamp(3rem,7vw,8.5rem)] font-black uppercase leading-[0.86] tracking-[-0.055em] text-white">
-						<span class="block">Design</span>
-						<span class="block text-electric-lime">Beyond</span>
-						<span class="block">Limits</span>
-					</h1>
-				</div>
+const limeArcs = [arc(246, 18, 74), arc(246, 198, 228), arc(246, 300, 312)];
+const blueArcs = [arc(266, 120, 170), arc(266, 250, 290)];
 
-				<p class="mt-8 max-w-[26rem] lowercase text-[clamp(0.9rem,1.2vw,1.1rem)] leading-relaxed text-grey">
-					<strong class="font-bold text-lime">AI-powered design, hyper-tuned by human vision.</strong>{" "}
-					Unique web builds, high-octane art direction, and next-gen cybersecurity.
-				</p>
+const readouts = [
+	{ index: "01", label: "AI web design", detail: "Unique builds" },
+	{ index: "02", label: "Art direction", detail: "High-octane visuals" },
+	{ index: "03", label: "Cybersecurity", detail: "Next-gen defense" },
+];
+---
 
-				<div class="hero-actions mt-8 sm:mt-10">
-					<button class="terminal-button" type="button">
-						<span class="terminal-button__face"><span aria-hidden="true">&gt;_</span> LET'S LAUNCH A PROJECT</span>
-					</button>
+<section id="hero" class="hero" aria-labelledby="hero-title">
+	<div class="hero__bg" aria-hidden="true">
+		<video
+			autoplay
+			class="hero__video"
+			disablepictureinpicture
+			loop
+			muted
+			playsinline
+			preload="metadata"
+			tabindex="-1"
+		>
+			<source src="/sources/background_hero.mp4" type="video/mp4" />
+		</video>
+		<div class="hero__veil"></div>
+		<div class="hero__floor"><div class="hero__plane"></div></div>
+		<div class="hero__scanlines"></div>
+	</div>
 
-				</div>
+	<script is:inline>
+		{
+			const root = document.documentElement;
+			if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				root.classList.add("hero-pending");
+				// Never leave the hero hidden if fonts or the animation bundle fail.
+				window.setTimeout(() => root.classList.remove("hero-pending"), 4500);
+			}
+		}
+	</script>
+
+	<div class="hero__grid">
+		<div class="hero__content" data-hero-content>
+			<p class="hero__eyebrow hud-label" data-hero-in>
+				<span class="hero__unit">Unit KR-01</span>
+				<span>Carolina Vallejo</span>
+				<span class="hero__eyebrow-line" aria-hidden="true"></span>
+			</p>
+
+			<h1 id="hero-title" class="hero__title" aria-label="Design Beyond Limits">
+				<span class="hero__line" data-hero-line aria-hidden="true">
+					<span class="hero__word">Design</span>
+					<span class="hero__wipe"></span>
+				</span>
+				<span class="hero__line hero__line--lime" data-hero-line aria-hidden="true">
+					<span class="hero__word" data-text="Beyond">Beyond</span>
+					<span class="hero__wipe"></span>
+				</span>
+				<span class="hero__line hero__line--outline" data-hero-line aria-hidden="true">
+					<span class="hero__word">Limits</span>
+					<span class="hero__wipe"></span>
+				</span>
+			</h1>
+
+			<p class="hero__copy" data-hero-in>
+				<strong>AI-powered design, hyper-tuned by human vision.</strong>
+				Unique web builds, high-octane art direction, and next-gen cybersecurity.
+			</p>
+
+			<div class="hero__actions" data-hero-in>
+				<button class="terminal-button" type="button">
+					<span class="terminal-button__face"><span aria-hidden="true">&gt;_</span> Let's launch a project</span>
+				</button>
+				<a class="hero__ghost hud-label" href="#work">
+					View work <span aria-hidden="true">↘</span>
+				</a>
 			</div>
 		</div>
 
-		<div class="relative flex min-h-[56svh] items-center justify-center bg-neutral-blue/20 px-6 pb-5 pt-16 sm:px-10 md:min-h-[100svh] md:pb-5 md:pt-16">
-			<p class="pointer-events-none absolute right-3 top-1/2 z-20 -translate-y-1/2 font-title text-[10px] font-normal uppercase tracking-[0.35em] text-grey [text-orientation:mixed] [writing-mode:vertical-rl] sm:right-5 sm:text-xs">
-				CAROLINA VALLEJO AI WEB DESIGNER - CYBERSECURITY
-			</p>
-			<span class="profile-divider" aria-hidden="true"></span>
+		<div class="hero__visual">
+			<div class="core" data-core>
+				<div class="core__layer core__disc" data-depth="-14" data-core-part></div>
 
-			<figure class="skull-stage relative aspect-square w-full max-w-[min(78vw,48rem)]" aria-label="Calavera cibernética">
-				<img
-					alt="Calavera cibernética con gafas y detalles futuristas"
-					class="skull-image skull-color absolute inset-0 size-full object-contain"
-					draggable="false"
-					height="2048"
-					src="/sources/calavera.webp"
-					width="2048"
-				/>
-				<img
-					alt=""
-					aria-hidden="true"
-					class="skull-image skull-wireframe absolute inset-0 size-full object-contain"
-					draggable="false"
-					height="2048"
-					src="/sources/calavera_wireframe.webp"
-					width="2048"
-				/>
-				<img
-					alt=""
-					aria-hidden="true"
-					class="skull-glitch skull-glitch-a absolute inset-0 size-full object-contain"
-					draggable="false"
-					height="2048"
-					src="/sources/calavera.webp"
-					width="2048"
-				/>
-				<img
-					alt=""
-					aria-hidden="true"
-					class="skull-glitch skull-glitch-b absolute inset-0 size-full object-contain"
-					draggable="false"
-					height="2048"
-					src="/sources/calavera.webp"
-					width="2048"
-				/>
-			</figure>
+				<svg class="core__layer core__rings" data-depth="16" data-core-part viewBox="0 0 600 600" aria-hidden="true">
+					<g class="ring-spin ring-spin--slow">
+						{ticks.map((tick) => (
+							<line class:list={["ring-tick", tick.major && "ring-tick--major"]} x1={tick.x1} y1={tick.y1} x2={tick.x2} y2={tick.y2} />
+						))}
+					</g>
+					<circle class="ring-dash" cx="300" cy="300" r="258" />
+					<g class="ring-spin ring-spin--rev">
+						{limeArcs.map((d) => <path class="ring-arc ring-arc--lime" d={d} />)}
+					</g>
+					<g class="ring-spin ring-spin--mid">
+						{blueArcs.map((d) => <path class="ring-arc ring-arc--blue" d={d} />)}
+					</g>
+					<path class="ring-cross" d="M300 0v70M300 530v70M0 300h70M530 300h70" />
+				</svg>
+
+				<figure class="core__layer skull-stage" data-depth="28" data-core-part>
+					<div class="skull-float">
+						<img
+							alt="Calavera cibernética con gafas y detalles futuristas"
+							class="skull-image skull-color"
+							draggable="false"
+							fetchpriority="high"
+							height="2048"
+							src="/sources/calavera.webp"
+							width="2048"
+						/>
+						<img alt="" aria-hidden="true" class="skull-image skull-wireframe" draggable="false" height="2048" src="/sources/calavera_wireframe.webp" width="2048" />
+						<img alt="" aria-hidden="true" class="skull-image skull-glitch skull-glitch-a" draggable="false" height="2048" src="/sources/calavera.webp" width="2048" />
+						<img alt="" aria-hidden="true" class="skull-image skull-glitch skull-glitch-b" draggable="false" height="2048" src="/sources/calavera.webp" width="2048" />
+					</div>
+				</figure>
+
+				<span class="core__frame" aria-hidden="true" data-core-part></span>
+				<span class="core__scan" aria-hidden="true"></span>
+
+				<div class="callout callout--optics" aria-hidden="true" data-callout>
+					<p class="hud-label"><b>Optics</b> // shaded</p>
+					<span class="callout__line"></span>
+				</div>
+				<div class="callout callout--core" aria-hidden="true" data-callout>
+					<span class="callout__line"></span>
+					<p class="hud-label"><b>Core</b> // AI-assisted</p>
+				</div>
+				<div class="callout callout--shell" aria-hidden="true" data-callout>
+					<span class="callout__line"></span>
+					<p class="hud-label"><b>Shell</b> // hardened</p>
+				</div>
+
+				<svg class="core__seal" viewBox="0 0 200 200" aria-hidden="true" data-core-part>
+					<defs>
+						<path id="seal-path" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" />
+					</defs>
+					<circle class="seal-ring" cx="100" cy="100" r="92" />
+					<circle class="seal-ring" cx="100" cy="100" r="56" />
+					<text class="seal-text"><textPath href="#seal-path">AI WEB DESIGN • ART DIRECTION • CYBERSECURITY •</textPath></text>
+					<path class="seal-core" d="M100 78v44M78 100h44" />
+					<circle class="seal-dot" cx="100" cy="100" r="5" />
+				</svg>
+			</div>
 		</div>
 	</div>
 
+	<div class="hero__hud-wrap">
+		<dl class="hero__hud" data-hero-in>
+			{readouts.map((item) => (
+				<div class="hud-cell">
+					<dt class="hud-label hud-cell__index">{item.index}</dt>
+					<dd class="hud-cell__body">
+						<span class="hud-cell__label">{item.label}</span>
+						<span class="hud-label hud-cell__detail">{item.detail}</span>
+					</dd>
+				</div>
+			))}
+			<div class="hud-cell hud-cell--status">
+				<dt class="hud-label hud-cell__index"><span class="hud-dot" aria-hidden="true"></span> Sys</dt>
+				<dd class="hud-cell__body">
+					<span class="hud-cell__label">Online</span>
+					<span class="hud-label hud-cell__detail">Local time <time data-clock>--:--:--</time></span>
+				</dd>
+			</div>
+		</dl>
+	</div>
 </section>
 
+<script>
+	import { gsap } from "gsap";
+	import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	const hero = document.querySelector<HTMLElement>("#hero");
+	const root = document.documentElement;
+
+	const clock = hero?.querySelector<HTMLTimeElement>("[data-clock]");
+	if (clock) {
+		const tick = () => {
+			const now = new Date();
+			clock.textContent = now.toLocaleTimeString("en-GB", { hour12: false });
+			clock.dateTime = now.toISOString();
+		};
+		tick();
+		window.setInterval(tick, 1000);
+	}
+
+	const waitForBoot = () => new Promise<void>((resolve) => {
+		if (root.dataset.boot !== "running") return resolve();
+		window.addEventListener("krola:boot-done", () => resolve(), { once: true });
+		window.setTimeout(resolve, 3200);
+	});
+
+	if (hero) {
+		const media = gsap.matchMedia();
+		const reveal = () => root.classList.remove("hero-pending");
+
+		const start = async () => {
+			await Promise.all([document.fonts.ready, waitForBoot()]);
+
+			media.add({
+				motion: "(prefers-reduced-motion: no-preference)",
+				fine: "(pointer: fine) and (min-width: 1024px)",
+			}, (context) => {
+				const { motion, fine } = context.conditions as { motion: boolean; fine: boolean };
+				if (!motion) {
+					reveal();
+					return;
+				}
+
+				const fades = hero.querySelectorAll<HTMLElement>("[data-hero-in]");
+				const lines = [...hero.querySelectorAll<HTMLElement>("[data-hero-line]")];
+				const words = lines.map((line) => line.querySelector<HTMLElement>(".hero__word")!);
+				const wipes = lines.map((line) => line.querySelector<HTMLElement>(".hero__wipe")!);
+				const disc = hero.querySelector(".core__disc");
+				const rings = hero.querySelector(".core__rings");
+				const skull = hero.querySelector(".skull-stage");
+				const frame = hero.querySelector(".core__frame");
+				const seal = hero.querySelector(".core__seal");
+				const callouts = [...hero.querySelectorAll<HTMLElement>("[data-callout]")];
+
+				gsap.set(fades, { autoAlpha: 0, y: 22 });
+				gsap.set(words, { clipPath: "inset(0 100% 0 0)" });
+				gsap.set(wipes, { scaleX: 0, transformOrigin: "left center" });
+				gsap.set([disc, rings, skull, frame, seal], { autoAlpha: 0 });
+				gsap.set(callouts, { autoAlpha: 0 });
+				reveal();
+
+				const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+				intro.to(fades[0], { autoAlpha: 1, y: 0, duration: 0.5 }, 0);
+
+				lines.forEach((_, index) => {
+					const at = 0.2 + index * 0.17;
+					intro
+						.to(wipes[index], { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, at)
+						.set(words[index], { clipPath: "inset(0 0% 0 0)" }, at + 0.3)
+						.set(wipes[index], { transformOrigin: "right center" }, at + 0.3)
+						.to(wipes[index], { scaleX: 0, duration: 0.3, ease: "power2.inOut" }, at + 0.31);
+				});
+
+				intro
+					.to([...fades].slice(1), { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.12 }, 0.75)
+					.fromTo(disc, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 1.1, ease: "expo.out" }, 0.15)
+					.fromTo(rings, { autoAlpha: 0, scale: 0.75, rotate: -120 }, { autoAlpha: 1, scale: 1, rotate: 0, duration: 1.4, ease: "expo.out" }, 0.3)
+					.fromTo(skull, { autoAlpha: 0, y: 60, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.1, ease: "back.out(1.4)" }, 0.55)
+					.fromTo(frame, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "steps(4)" }, 0.9)
+					.fromTo(seal, { autoAlpha: 0, scale: 0.5, rotate: -90 }, { autoAlpha: 1, scale: 1, rotate: 0, duration: 0.9 }, 1.05);
+
+				callouts.forEach((callout, index) => {
+					const line = callout.querySelector(".callout__line");
+					const label = callout.querySelector("p");
+					intro
+						.set(callout, { autoAlpha: 1 }, 1.15 + index * 0.15)
+						.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 1.15 + index * 0.15)
+						.fromTo(label, { autoAlpha: 0, x: -8 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "steps(3)" }, 1.4 + index * 0.15);
+				});
+
+				intro.eventCallback("onComplete", () => {
+					gsap.set(words, { clearProps: "clipPath" });
+				});
+
+				// Scroll: the hero content drifts away while the core sinks back.
+				const content = hero.querySelector("[data-hero-content]");
+				const core = hero.querySelector("[data-core]");
+				const exit = gsap.timeline({
+					scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 },
+				});
+				exit.to(content, { yPercent: -18, autoAlpha: 0.15, ease: "none" }, 0)
+					.to(core, { y: 140, scale: 0.86, ease: "none" }, 0);
+
+				// Pointer parallax across the core layers.
+				if (fine && core) {
+					const parts = [...hero.querySelectorAll<HTMLElement>("[data-depth]")].map((element) => ({
+						depth: Number(element.dataset.depth),
+						x: gsap.quickTo(element, "x", { duration: 0.9, ease: "power3.out" }),
+						y: gsap.quickTo(element, "y", { duration: 0.9, ease: "power3.out" }),
+					}));
+					const move = (event: PointerEvent) => {
+						const nx = event.clientX / window.innerWidth - 0.5;
+						const ny = event.clientY / window.innerHeight - 0.5;
+						parts.forEach((part) => {
+							part.x(nx * part.depth);
+							part.y(ny * part.depth);
+						});
+					};
+					window.addEventListener("pointermove", move);
+					return () => window.removeEventListener("pointermove", move);
+				}
+			}, hero);
+		};
+
+		void start().catch(reveal);
+		window.addEventListener("pagehide", () => media.revert(), { once: true });
+	}
+</script>
+
 <style>
-	.profile-divider {
-		position: absolute;
-		top: 15%;
-		right: clamp(3.25rem, 4vw, 4.5rem);
-		z-index: 10;
-		height: 70%;
-		border-left: 0.3px solid var(--color-grey);
-		box-shadow: 0 0 3px rgb(226 226 228 / 55%);
-	}
-
-	.hero-actions {
+	.hero {
 		position: relative;
+		isolation: isolate;
+		display: flex;
+		min-height: 100svh;
+		flex-direction: column;
+		overflow: clip;
+		background: var(--color-dark);
 	}
 
-	.hero-orbit {
+	/* ---------- background ---------- */
+	.hero__bg,
+	.hero__bg > * {
 		position: absolute;
-		top: 50%;
-		left: calc(50vw - clamp(2rem, 5vw, 6rem));
-		z-index: 30;
-		width: clamp(7rem, 10vw, 9.5rem);
-		aspect-ratio: 1;
-		transform: translate(-50%, -50%);
-		filter: drop-shadow(0 0 13px rgb(25 64 247 / 38%));
+		inset: 0;
+		z-index: -1;
 		pointer-events: none;
 	}
 
-	.hero-orbit-svg {
+	.hero__video {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		opacity: 0.45;
+		filter: saturate(1.2) hue-rotate(-8deg);
+	}
+
+	.hero__veil {
+		background:
+			radial-gradient(ellipse 55% 60% at 72% 45%, rgb(25 64 247 / 32%), transparent 70%),
+			linear-gradient(90deg, rgb(1 2 7 / 94%) 0%, rgb(1 2 7 / 72%) 42%, rgb(1 2 7 / 30%) 100%),
+			linear-gradient(to top, var(--color-dark) 2%, transparent 40%);
+	}
+
+	.hero__floor {
+		top: auto;
+		height: 44%;
+		overflow: hidden;
+		perspective: 380px;
+		mask-image: linear-gradient(to top, #000 15%, transparent 95%);
+	}
+
+	.hero__plane {
+		position: absolute;
+		inset: 0 -60% -80%;
+		background-image:
+			linear-gradient(var(--hud-blue-line) 1px, transparent 1px),
+			linear-gradient(90deg, var(--hud-blue-line) 1px, transparent 1px);
+		background-size: 72px 72px;
+		transform: rotateX(70deg);
+		transform-origin: 50% 0;
+		animation: floor-run 2.6s linear infinite;
+	}
+
+	.hero__scanlines {
+		background: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(1 2 7 / 18%) 3px 4px);
+	}
+
+	@keyframes floor-run {
+		to { background-position: 0 72px; }
+	}
+
+	/* ---------- layout ---------- */
+	.hero__grid {
+		display: grid;
+		width: 100%;
+		max-width: 1680px;
+		flex: 1;
+		grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+		align-items: center;
+		gap: clamp(1.5rem, 3vw, 3rem);
+		margin-inline: auto;
+		padding: clamp(5.5rem, 10vh, 7rem) clamp(4rem, 6vw, 6.5rem) 1.25rem clamp(1.25rem, 4vw, 4rem);
+	}
+
+	.hero__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		margin: 0;
+		color: var(--color-grey);
+	}
+
+	.hero__unit {
+		padding: 0.3rem 0.55rem;
+		color: #000;
+		background: var(--color-electric-lime);
+		font-weight: 700;
+	}
+
+	.hero__eyebrow-line {
+		width: clamp(2rem, 8vw, 7rem);
+		height: 1px;
+		background: linear-gradient(90deg, var(--color-grey), transparent);
+	}
+
+	/* ---------- title ---------- */
+	.hero__title {
+		margin: clamp(1rem, 2.4vh, 1.75rem) 0 0;
+		color: #fff;
+		font-family: var(--font-title);
+		font-size: clamp(3rem, 7.4vw, 9rem);
+		font-weight: 900;
+		line-height: 0.86;
+		letter-spacing: -0.055em;
+		text-transform: uppercase;
+	}
+
+	.hero__line {
+		position: relative;
 		display: block;
+		width: fit-content;
+		padding-right: 0.08em;
+	}
+
+	.hero__word {
+		position: relative;
+		display: inline-block;
+	}
+
+	:global(.hero-pending) .hero__word {
+		clip-path: inset(0 100% 0 0);
+	}
+
+	:global(.hero-pending) [data-hero-in],
+	:global(.hero-pending) [data-core-part],
+	:global(.hero-pending) [data-callout] {
+		opacity: 0;
+	}
+
+	.hero__wipe {
+		position: absolute;
+		inset: 0.06em 0 0.04em;
+		background: var(--color-electric-lime);
+		transform: scaleX(0);
+		pointer-events: none;
+	}
+
+	.hero__line--lime .hero__word {
+		color: var(--color-electric-lime);
+		text-shadow: 0 0 34px rgb(193 250 11 / 35%);
+	}
+
+	.hero__line--lime .hero__wipe {
+		background: var(--color-signal-blue);
+	}
+
+	.hero__line--lime .hero__word::before,
+	.hero__line--lime .hero__word::after {
+		position: absolute;
+		inset: 0;
+		content: attr(data-text);
+		pointer-events: none;
+		opacity: 0;
+	}
+
+	.hero__line--lime .hero__word::before {
+		color: var(--color-signal-blue);
+		clip-path: inset(18% 0 52% 0);
+		animation: title-glitch 6s steps(1, end) 3s infinite;
+	}
+
+	.hero__line--lime .hero__word::after {
+		color: #fff;
+		clip-path: inset(62% 0 12% 0);
+		animation: title-glitch 6s steps(1, end) 3.08s infinite reverse;
+	}
+
+	.hero__line--outline .hero__word {
+		color: transparent;
+		-webkit-text-stroke: 2px var(--color-grey);
+		background: linear-gradient(90deg, var(--color-grey) 50%, transparent 50%) 100% 0 / 200% 100% no-repeat;
+		-webkit-background-clip: text;
+		background-clip: text;
+		transition: background-position 600ms var(--hud-ease);
+	}
+
+	.hero__title:hover .hero__line--outline .hero__word {
+		background-position: 0 0;
+	}
+
+	@keyframes title-glitch {
+		0%, 91%, 100% { opacity: 0; transform: translate(0); }
+		92% { opacity: 0.9; transform: translate(-6px, 1px); }
+		94% { opacity: 0.6; transform: translate(5px, -1px); }
+		96% { opacity: 0.85; transform: translate(-3px, 0); }
+	}
+
+	/* ---------- copy & actions ---------- */
+	.hero__copy {
+		max-width: 33rem;
+		margin: clamp(1.25rem, 3vh, 2rem) 0 0;
+		padding-left: 1rem;
+		border-left: 2px solid var(--color-signal-blue);
+		color: rgb(226 226 228 / 82%);
+		font-size: clamp(1rem, 1.15vw, 1.125rem);
+		line-height: 1.6;
+	}
+
+	.hero__copy strong {
+		display: block;
+		color: var(--color-lime);
+		font-weight: 600;
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1.25rem 2rem;
+		margin-top: clamp(1.5rem, 3.5vh, 2.5rem);
+	}
+
+	.hero__ghost {
+		position: relative;
+		display: inline-flex;
+		min-height: 44px;
+		align-items: center;
+		gap: 0.6rem;
+		color: var(--color-grey);
+		text-decoration: none;
+	}
+
+	.hero__ghost::after {
+		position: absolute;
+		right: 0;
+		bottom: 8px;
+		left: 0;
+		height: 1px;
+		background: var(--color-electric-lime);
+		content: "";
+		transform-origin: right;
+		transition: transform 260ms var(--hud-ease);
+	}
+
+	.hero__ghost span {
+		color: var(--color-electric-lime);
+		transition: transform 260ms var(--hud-ease);
+	}
+
+	.hero__ghost:hover::after {
+		transform: scaleX(0.35);
+	}
+
+	.hero__ghost:hover span {
+		transform: translate(3px, 3px);
+	}
+
+	.hero__ghost:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 4px;
+	}
+
+	/* ---------- HUD core ---------- */
+	.hero__visual {
+		display: grid;
+		place-items: center;
+	}
+
+	.core {
+		position: relative;
+		width: min(100%, 42rem, 64vh);
+		aspect-ratio: 1;
+	}
+
+	.core__layer {
+		position: absolute;
+		margin: 0;
+	}
+
+	.core__disc {
+		inset: 13%;
+		border-radius: 50%;
+		background:
+			repeating-linear-gradient(to bottom, transparent 0 7px, rgb(1 2 7 / 26%) 7px 9px),
+			radial-gradient(circle at 50% 35%, var(--color-super-light-blue) 0%, var(--color-light-blue) 48%, var(--color-blue) 78%);
+		box-shadow:
+			0 0 0 1px rgb(25 64 247 / 60%),
+			0 0 120px rgb(25 64 247 / 55%),
+			inset 0 -40px 80px rgb(1 2 7 / 55%);
+	}
+
+	.core__rings {
+		inset: 0;
 		width: 100%;
 		height: 100%;
 		overflow: visible;
-		animation: hero-orbit-spin 12s linear infinite;
 	}
 
-	.orbit-outline,
-	.orbit-globe,
-	.orbit-grid {
-		fill: none;
-		stroke-width: 0.75;
+	.ring-tick {
+		stroke: rgb(226 226 228 / 35%);
+		stroke-width: 1;
 	}
 
-	.orbit-outline {
+	.ring-tick--major {
 		stroke: var(--color-electric-lime);
-		stroke-dasharray: 2 4;
+		stroke-width: 2;
 	}
 
-	.orbit-globe {
-		stroke: rgb(25 64 247 / 90%);
+	.ring-dash {
+		fill: none;
+		stroke: rgb(226 226 228 / 28%);
+		stroke-dasharray: 2 6;
 	}
 
-	.orbit-grid {
-		stroke: rgb(226 226 228 / 68%);
-		stroke-width: 0.55;
+	.ring-arc {
+		fill: none;
+		stroke-linecap: square;
 	}
 
-	.orbit-core {
-		fill: var(--color-electric-lime);
-		filter: drop-shadow(0 0 4px var(--color-electric-lime));
+	.ring-arc--lime {
+		stroke: var(--color-electric-lime);
+		stroke-width: 4;
+		filter: drop-shadow(0 0 6px rgb(193 250 11 / 70%));
 	}
 
-	.orbit-text {
+	.ring-arc--blue {
+		stroke: var(--color-signal-blue);
+		stroke-width: 2;
+	}
+
+	.ring-cross {
+		stroke: rgb(226 226 228 / 45%);
+	}
+
+	.ring-spin {
+		transform-box: view-box;
+		transform-origin: 50% 50%;
+		animation: ring-rotate 60s linear infinite;
+	}
+
+	.ring-spin--rev { animation-duration: 24s; animation-direction: reverse; }
+	.ring-spin--mid { animation-duration: 38s; }
+
+	@keyframes ring-rotate {
+		to { transform: rotate(360deg); }
+	}
+
+	.skull-stage {
+		inset: 9% 9% 11%;
+		filter: drop-shadow(0 30px 24px rgb(1 2 7 / 75%));
+	}
+
+	.skull-float {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		animation: skull-float 6s ease-in-out infinite;
+	}
+
+	.skull-image {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		user-select: none;
+		transition: opacity 240ms steps(2, end);
+	}
+
+	.skull-wireframe {
+		opacity: 0;
+		filter: drop-shadow(0 0 18px rgb(255 255 255 / 40%));
+	}
+
+	.skull-stage:hover .skull-color { opacity: 0; }
+	.skull-stage:hover .skull-wireframe { opacity: 1; }
+
+	.skull-glitch {
+		opacity: 0;
+		filter: brightness(0) invert(1);
+		mix-blend-mode: screen;
+		pointer-events: none;
+	}
+
+	.skull-glitch-a { clip-path: inset(15% 0 69% 0); }
+	.skull-glitch-b { clip-path: inset(58% 0 24% 0); }
+
+	.skull-stage:hover .skull-glitch-a { animation: skull-glitch 700ms steps(1, end) 1; }
+	.skull-stage:hover .skull-glitch-b { animation: skull-glitch 700ms steps(1, end) 120ms 1 reverse; }
+
+	@keyframes skull-glitch {
+		0%, 100% { opacity: 0; transform: translateX(0); }
+		20% { opacity: 0.7; transform: translateX(12px); }
+		45% { opacity: 0.25; transform: translateX(-9px); }
+		70% { opacity: 0.6; transform: translateX(5px); }
+	}
+
+	@keyframes skull-float {
+		0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.6deg); }
+		50% { transform: translate3d(0, -16px, 0) rotate(0.6deg); }
+	}
+
+	.core__frame {
+		position: absolute;
+		inset: 1%;
+		--c: var(--color-electric-lime);
+		--l: 34px;
+		background:
+			linear-gradient(var(--c), var(--c)) 0 0 / var(--l) 2px,
+			linear-gradient(var(--c), var(--c)) 0 0 / 2px var(--l),
+			linear-gradient(var(--c), var(--c)) 100% 0 / var(--l) 2px,
+			linear-gradient(var(--c), var(--c)) 100% 0 / 2px var(--l),
+			linear-gradient(var(--c), var(--c)) 0 100% / var(--l) 2px,
+			linear-gradient(var(--c), var(--c)) 0 100% / 2px var(--l),
+			linear-gradient(var(--c), var(--c)) 100% 100% / var(--l) 2px,
+			linear-gradient(var(--c), var(--c)) 100% 100% / 2px var(--l);
+		background-repeat: no-repeat;
+		pointer-events: none;
+	}
+
+	.core__scan {
+		position: absolute;
+		top: 12%;
+		right: 10%;
+		left: 10%;
+		height: 2px;
+		background: linear-gradient(90deg, transparent, var(--color-electric-lime), transparent);
+		box-shadow: 0 0 16px 2px rgb(193 250 11 / 55%);
+		opacity: 0.8;
+		pointer-events: none;
+		animation: core-scan 5s ease-in-out infinite;
+	}
+
+	.core__scan::after {
+		position: absolute;
+		inset: -60px 0 2px;
+		background: linear-gradient(to top, rgb(193 250 11 / 14%), transparent);
+		content: "";
+	}
+
+	@keyframes core-scan {
+		0%, 100% { top: 14%; }
+		50% { top: 84%; }
+	}
+
+	.callout {
+		position: absolute;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		pointer-events: none;
+	}
+
+	.callout p {
+		margin: 0;
+		padding: 0.35rem 0.55rem;
+		border: 1px solid var(--hud-line-strong);
+		background: rgb(1 2 7 / 78%);
+		color: rgb(226 226 228 / 85%);
+		font-size: 0.7rem;
+		white-space: nowrap;
+	}
+
+	.callout b {
+		color: var(--color-electric-lime);
+		font-weight: 700;
+	}
+
+	.callout__line {
+		position: relative;
+		width: clamp(2rem, 4vw, 4rem);
+		height: 1px;
+		background: var(--color-electric-lime);
+	}
+
+	.callout__line::after {
+		position: absolute;
+		top: -3px;
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--color-electric-lime);
+		box-shadow: 0 0 8px var(--color-electric-lime);
+		content: "";
+	}
+
+	.callout--optics { top: 33%; left: -4%; }
+	.callout--optics .callout__line { transform-origin: left; }
+	.callout--optics .callout__line::after { right: -3px; }
+
+	.callout--core { top: 14%; right: -2%; }
+	.callout--core .callout__line { transform-origin: right; }
+	.callout--core .callout__line::after { left: -3px; }
+
+	.callout--shell { bottom: 22%; right: -6%; }
+	.callout--shell .callout__line { transform-origin: right; }
+	.callout--shell .callout__line::after { left: -3px; }
+
+	.core__seal {
+		position: absolute;
+		bottom: 2%;
+		left: 0;
+		width: clamp(6rem, 9vw, 8.5rem);
+		overflow: visible;
+		animation: ring-rotate 18s linear infinite;
+		pointer-events: none;
+	}
+
+	.seal-ring {
+		fill: rgb(1 2 7 / 70%);
+		stroke: var(--hud-line-strong);
+	}
+
+	.seal-ring + .seal-ring {
+		fill: none;
+		stroke: var(--color-signal-blue);
+		stroke-dasharray: 3 5;
+	}
+
+	.seal-text {
 		fill: var(--color-grey);
 		font-family: var(--font-title);
-		font-size: 10px;
-		font-weight: 400;
+		font-size: 12.5px;
+		letter-spacing: 0.08em;
+	}
+
+	.seal-core {
+		stroke: var(--color-electric-lime);
+		stroke-width: 1.5;
+	}
+
+	.seal-dot {
+		fill: var(--color-electric-lime);
+	}
+
+	/* ---------- bottom HUD ---------- */
+	.hero__hud-wrap {
+		width: 100%;
+		max-width: 1680px;
+		margin-inline: auto;
+		padding: 0 clamp(4rem, 6vw, 6.5rem) clamp(4rem, 7vw, 6rem) clamp(1.25rem, 4vw, 4rem);
+	}
+
+	.hero__hud {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin: 0;
+		border: 1px solid var(--hud-line-strong);
+		background: rgb(3 7 99 / 38%);
+		backdrop-filter: blur(14px);
+		clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+	}
+
+	.hud-cell {
+		display: flex;
+		min-width: 0;
+		gap: 0.9rem;
+		padding: clamp(0.8rem, 1.4vw, 1.1rem) clamp(0.9rem, 1.6vw, 1.4rem);
+	}
+
+	.hud-cell + .hud-cell {
+		border-left: 1px solid var(--hud-line-strong);
+	}
+
+	.hud-cell__index {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.4rem;
+		color: var(--color-electric-lime);
+		font-weight: 700;
+	}
+
+	.hud-cell__body {
+		display: grid;
+		min-width: 0;
+		gap: 0.3rem;
+		margin: 0;
+	}
+
+	.hud-cell__label {
+		color: #fff;
+		font-family: var(--font-title);
+		font-size: clamp(0.8rem, 1vw, 1rem);
+		font-weight: 700;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 	}
 
-	.skull-stage {
-		animation: skull-float 5.5s ease-in-out infinite;
-		filter: drop-shadow(0 32px 22px rgb(1 2 7 / 72%)) drop-shadow(0 0 28px rgb(25 64 247 / 48%));
-		transform-origin: 50% 58%;
-		transition: filter 350ms ease;
+	.hud-cell__detail {
+		overflow: hidden;
+		color: rgb(226 226 228 / 62%);
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
-	.skull-image {
-		transition: opacity 240ms steps(2, end), filter 350ms ease;
+	.hud-cell--status .hud-cell__label {
+		color: var(--color-electric-lime);
 	}
 
-	.skull-color {
-		opacity: 1;
+	.hud-cell--status time {
+		color: var(--color-grey);
+		font-variant-numeric: tabular-nums;
 	}
 
-	.skull-wireframe {
-		filter: drop-shadow(9px 12px 0 rgb(1 2 7 / 48%)) drop-shadow(0 0 20px rgb(255 255 255 / 38%));
-		opacity: 0;
-	}
-
-	.skull-stage:hover .skull-color {
-		opacity: 0;
-	}
-
-	.skull-stage:hover .skull-wireframe {
-		opacity: 1;
-	}
-
-	.skull-stage:hover {
-		filter: drop-shadow(14px 34px 18px rgb(1 2 7 / 82%)) drop-shadow(-10px 7px 0 rgb(25 64 247 / 28%));
-	}
-
-	.skull-glitch {
-		filter: brightness(0) invert(1);
-		mix-blend-mode: screen;
-		opacity: 0;
-		pointer-events: none;
-	}
-
-	.skull-glitch-a {
-		animation: white-glitch-a 2.8s steps(1, end) infinite;
-		clip-path: polygon(0 15%, 100% 15%, 100% 31%, 0 31%);
-	}
-
-	.skull-glitch-b {
-		animation: white-glitch-b 3.2s steps(1, end) 500ms infinite;
-		clip-path: polygon(0 58%, 100% 58%, 100% 76%, 0 76%);
-	}
-
-
-
-
-
-	@keyframes skull-float {
-		0%,
-		100% {
-			transform: translate3d(0, 0, 0) rotate(-0.5deg);
+	/* ---------- responsive ---------- */
+	@media (max-width: 1023px) {
+		.hero__grid {
+			grid-template-columns: minmax(0, 1fr);
+			padding: 6.5rem clamp(1.25rem, 5vw, 2.5rem) 1rem;
 		}
 
-		50% {
-			transform: translate3d(0, -18px, 0) rotate(0.6deg);
+		.hero__visual {
+			order: -1;
+		}
+
+		.core {
+			width: min(82vw, 30rem);
+		}
+
+		.hero__hud-wrap {
+			padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+		}
+
+		.hero__hud {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.hud-cell:nth-child(3) {
+			border-left: 0;
+		}
+
+		.hud-cell:nth-child(n + 3) {
+			border-top: 1px solid var(--hud-line-strong);
+		}
+
+		.hero__veil {
+			background:
+				radial-gradient(ellipse 80% 40% at 50% 25%, rgb(25 64 247 / 30%), transparent 70%),
+				linear-gradient(to bottom, rgb(1 2 7 / 40%), rgb(1 2 7 / 88%) 55%, var(--color-dark));
 		}
 	}
 
-	@keyframes hero-orbit-spin {
-		to {
-			transform: rotate(360deg);
-		}
-	}
-
-	@media (max-width: 767px) {
-		.hero-actions {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: 1rem;
+	@media (max-width: 639px) {
+		.callout {
+			display: none;
 		}
 
-		.hero-orbit {
-			position: relative;
-			top: auto;
-			left: auto;
-			width: 6rem;
-			flex: 0 0 auto;
-			transform: none;
-		}
-	}
-
-	@keyframes white-glitch-a {
-		0%,
-		75%,
-		100% {
-			opacity: 0;
-			transform: translateX(0);
+		.core__seal {
+			width: 5rem;
 		}
 
-		77% {
-			opacity: 0.7;
-			transform: translateX(10px);
+		.hero__title {
+			font-size: clamp(2.6rem, 14.5vw, 4.5rem);
 		}
 
-		79% {
-			opacity: 0.18;
-			transform: translateX(-7px);
-		}
-	}
-
-	@keyframes white-glitch-b {
-		0%,
-		82%,
-		100% {
-			opacity: 0;
-			transform: translateX(0);
-		}
-
-		84% {
-			opacity: 0.55;
-			transform: translateX(-12px);
-		}
-
-		86% {
-			opacity: 0.22;
-			transform: translateX(6px);
+		.hud-cell {
+			flex-direction: column;
+			gap: 0.4rem;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.skull-stage,
-		.skull-glitch-a,
-		.skull-glitch-b,
-		.hero-orbit-svg {
+		.hero__plane,
+		.ring-spin,
+		.skull-float,
+		.core__scan,
+		.core__seal,
+		.hero__line--lime .hero__word::before,
+		.hero__line--lime .hero__word::after,
+		.skull-stage:hover .skull-glitch-a,
+		.skull-stage:hover .skull-glitch-b {
 			animation: none;
 		}
 
-		.skull-glitch {
+		.core__scan {
 			display: none;
 		}
 	}

@@ -1,0 +1,171 @@
+---
+const lines = [
+	["Loading neural_design.core", "OK"],
+	["Mounting cybersec.shield", "OK"],
+	["Calibrating optics", "OK"],
+	["Syncing art_direction.module", "OK"],
+];
+---
+
+<div class="boot" data-boot aria-hidden="true">
+	<script is:inline>
+		{
+			const root = document.documentElement;
+			const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			let seen = false;
+			try { seen = sessionStorage.getItem("krola-boot") === "1"; } catch {}
+			if (reduce || seen) {
+				root.dataset.boot = "skip";
+			} else {
+				root.dataset.boot = "running";
+				try { sessionStorage.setItem("krola-boot", "1"); } catch {}
+			}
+		}
+	</script>
+
+	<div class="boot__half boot__half--top"></div>
+	<div class="boot__half boot__half--bottom"></div>
+
+	<div class="boot__console">
+		<p class="boot__title">KROLA//OS <span>v2.6</span> — boot sequence</p>
+		<ol class="boot__lines">
+			{lines.map(([label, status], index) => (
+				<li style={`--i:${index}`}>
+					<span>&gt; {label}</span>
+					<span class="boot__dots"></span>
+					<b>{status}</b>
+				</li>
+			))}
+		</ol>
+		<div class="boot__bar"><span></span></div>
+		<p class="boot__ready">System online_</p>
+	</div>
+</div>
+
+<style>
+	.boot {
+		display: none;
+	}
+
+	:global(html[data-boot="running"]) .boot,
+	:global(html[data-boot="done"]) .boot {
+		position: fixed;
+		inset: 0;
+		z-index: 200;
+		display: grid;
+		place-items: center;
+		pointer-events: none;
+		animation: boot-release 0.01s linear 1.95s forwards;
+	}
+
+	.boot__half {
+		position: absolute;
+		left: 0;
+		width: 100%;
+		height: 50.5%;
+		background:
+			linear-gradient(var(--hud-grid) 1px, transparent 1px) 0 0 / 48px 48px,
+			linear-gradient(90deg, var(--hud-grid) 1px, transparent 1px) 0 0 / 48px 48px,
+			var(--color-dark);
+		animation: boot-open 0.6s cubic-bezier(0.7, 0, 0.2, 1) 1.4s forwards;
+	}
+
+	.boot__half--top {
+		top: 0;
+		border-bottom: 2px solid var(--color-electric-lime);
+	}
+
+	.boot__half--bottom {
+		bottom: 0;
+		border-top: 2px solid var(--color-electric-lime);
+		--dir: 1;
+	}
+
+	.boot__half--top { --dir: -1; }
+
+	.boot__console {
+		position: relative;
+		width: min(88vw, 34rem);
+		color: var(--color-grey);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		animation: boot-fade 0.2s linear 1.3s forwards;
+	}
+
+	.boot__title {
+		margin: 0 0 1rem;
+		color: var(--color-electric-lime);
+		font-weight: 700;
+	}
+
+	.boot__title span {
+		color: var(--color-signal-blue);
+	}
+
+	.boot__lines {
+		display: grid;
+		gap: 0.4rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.boot__lines li {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		align-items: center;
+		gap: 0.6rem;
+		opacity: 0;
+		animation: boot-line 0.05s linear calc(0.12s + var(--i) * 0.18s) forwards;
+	}
+
+	.boot__dots {
+		height: 1px;
+		border-bottom: 1px dotted var(--hud-line-strong);
+	}
+
+	.boot__lines b {
+		color: var(--color-electric-lime);
+	}
+
+	.boot__bar {
+		height: 6px;
+		margin-top: 1.1rem;
+		border: 1px solid var(--hud-line-strong);
+	}
+
+	.boot__bar span {
+		display: block;
+		height: 100%;
+		background: var(--color-electric-lime);
+		box-shadow: 0 0 12px rgb(193 250 11 / 60%);
+		transform: scaleX(0);
+		transform-origin: left;
+		animation: boot-bar 1s steps(12) 0.1s forwards;
+	}
+
+	.boot__ready {
+		margin: 0.9rem 0 0;
+		color: #fff;
+		opacity: 0;
+		animation: boot-line 0.05s linear 1.05s forwards;
+	}
+
+	@keyframes boot-line { to { opacity: 1; } }
+	@keyframes boot-bar { to { transform: scaleX(1); } }
+	@keyframes boot-fade { to { opacity: 0; } }
+	@keyframes boot-open { to { transform: translateY(calc(var(--dir) * 102%)); } }
+	@keyframes boot-release { to { visibility: hidden; } }
+</style>
+
+<script>
+	const root = document.documentElement;
+	if (root.dataset.boot === "running") {
+		window.setTimeout(() => {
+			root.dataset.boot = "done";
+			window.dispatchEvent(new CustomEvent("krola:boot-done"));
+		}, 1550);
+	}
+</script>

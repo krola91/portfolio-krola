@@ -1,731 +1,711 @@
 ---
-const designs = [
+import DesignMockup from "./design-mockup.astro";
+
+type Kind = "enterprise" | "glass" | "neo" | "editorial";
+
+const designs: {
+	index: string;
+	kind: Kind;
+	category: string;
+	title: string;
+	description: string;
+	specs: [string, string][];
+	meters: [string, number][];
+	palette: string[];
+}[] = [
 	{
 		index: "01",
+		kind: "enterprise",
 		category: "Corporate systems",
 		title: "Professional Enterprise",
 		description:
 			"Clean, high-trust layouts engineered for corporate authority. Built on dynamic Bento Grids with subtle micro-interactions to balance formal credibility with modern visual energy.",
-		accent: true,
+		specs: [["Audience", "Corporate & B2B"], ["Layout", "Bento grid"], ["Type", "Neo-grotesk"], ["Motion", "Subtle micro"]],
+		meters: [["Trust", 9], ["Energy", 5], ["Density", 7]],
+		palette: ["#0B1B3F", "#2F6BFF", "#DDE7FF", "#FFFFFF"],
 	},
 	{
 		index: "02",
+		kind: "glass",
 		category: "Interface direction",
 		title: "Frosted Touch & Glassmorphism",
 		description:
 			"Apple-inspired interface aesthetics driven by translucent layers, soft Gaussian blurs, and razor-thin borders. Delivers a tactile sense of depth and effortless sophistication.",
-		accent: false,
+		specs: [["Audience", "Product & SaaS"], ["Layout", "Layered glass"], ["Type", "Soft sans"], ["Motion", "Fluid depth"]],
+		meters: [["Trust", 7], ["Energy", 6], ["Density", 4]],
+		palette: ["#5B8CFF", "#FF5CC8", "#8EF0FF", "#3A1D5C"],
 	},
 	{
 		index: "03",
+		kind: "neo",
 		category: "Technology / security",
 		title: "Neofuturistic Dark Mode",
 		description:
 			"Dark Mode 2.0 blending true blacks with vibrant neon accents. Features fine grid alignments, monospaced typography, and high-contrast micro-animations for a sharp tech presence.",
-		accent: true,
+		specs: [["Audience", "Tech & security"], ["Layout", "Fine-grid HUD"], ["Type", "Monospace"], ["Motion", "High-contrast"]],
+		meters: [["Trust", 6], ["Energy", 9], ["Density", 8]],
+		palette: ["#05060C", "#C1FA0B", "#008BFF", "#FF3DBB"],
 	},
 	{
 		index: "04",
+		kind: "editorial",
 		category: "Editorial experience",
 		title: "High-Impact Editorial",
 		description:
 			"Typography-led digital design focused on fluid scaling, bold layouts, and tailored visual hierarchy. Perfect for storytelling, branding, and content-first experiences.",
-		accent: false,
+		specs: [["Audience", "Brands & stories"], ["Layout", "Fluid editorial"], ["Type", "Display serif"], ["Motion", "Scroll narrative"]],
+		meters: [["Trust", 7], ["Energy", 8], ["Density", 5]],
+		palette: ["#F2EDE4", "#111111", "#FF4D2E", "#C9C2B4"],
 	},
 ];
-
-const activeDesign = designs[0];
 ---
 
-<section id="work" class="work-section" aria-labelledby="work-title">
-	<div class="work-shell">
-		<header class="work-header">
-			<h2 id="work-title" class="work-title">
-				<span>/02</span>
-				<strong>Different Designs, Different Targets</strong>
-			</h2>
-
-			<p class="work-register" aria-label="Four selected design directions">
-				<span>Selected work</span>
-				<span>04 directions</span>
-			</p>
+<section id="work" class="work" aria-labelledby="work-title">
+	<div class="work__shell">
+		<header class="hud-head work-head" data-hud-head>
+			<span class="hud-head__index" aria-hidden="true">02</span>
+			<div>
+				<p class="hud-head__kicker hud-label">/02 — Selected work</p>
+				<h2 id="work-title" class="hud-head__title">Different designs, <em>different targets</em></h2>
+			</div>
+			<p class="hud-head__tag hud-label"><span class="hud-dot" aria-hidden="true"></span> 04 directions</p>
+			<span class="hud-head__rule" aria-hidden="true"></span>
 		</header>
 
-		<div class="work-layout">
-			<aside class="work-intro" aria-label="Introduction to selected work">
-				<span class="intro-label">Design systems / 04</span>
-				<h3>Designed around the target, not the trend.</h3>
-				<p>
-					Four visual directions shaped for different audiences, goals and digital contexts. Select a system to inspect its approach.
-				</p>
-			</aside>
+		<div class="work__intro">
+			<p class="work__lead">Designed around the <span>target</span>, not the trend.</p>
+			<p class="work__sub">
+				Four visual directions shaped for different audiences, goals and digital contexts. Open a module to inspect its system.
+			</p>
+			<p class="work__hint hud-label" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> switch module</p>
+		</div>
 
-			<article class="work-card work-card-active" data-active-card aria-live="polite">
-				<header class="card-register">
-					<span class="card-index" data-active-index>/{activeDesign.index}</span>
-					<span class="card-category" data-active-category>{activeDesign.category}</span>
-					<span class="card-status card-status-selected">
-						<span class="status-dot" aria-hidden="true"></span>
-						Selected
-					</span>
-				</header>
-
-				<div class="work-visual">
-					<img
-						alt="Vista previa de un diseño web cyberpunk del portafolio"
-						class="work-image work-image-main"
-						decoding="async"
-						height="920"
-						loading="lazy"
-						src="/sources/example portfolio.jpg"
-						width="736"
-					/>
-					<img
-						alt=""
-						aria-hidden="true"
-						class="work-image work-image-glitch"
-						height="920"
-						src="/sources/example portfolio.jpg"
-						width="736"
-					/>
-					<span class="work-scanlines" aria-hidden="true"></span>
-					<span class="visual-code" data-active-code aria-hidden="true">WEB_{activeDesign.index}</span>
-				</div>
-
-				<div class="card-content">
-					<h3 class:list={["card-title", activeDesign.accent && "card-title-accent"]} data-active-title tabindex="-1">
-						{activeDesign.title}
-					</h3>
-					<p data-active-description>{activeDesign.description}</p>
-				</div>
-
-				<footer class="card-footer">
-					<span>Web experience</span>
-					<button class="terminal-button" type="button" data-show-more>
-						<span class="terminal-button__face"><span aria-hidden="true">&gt;_</span> Show more</span>
+		<div class="deck" data-deck>
+			{designs.map((design, index) => (
+				<article class="deck__panel" data-panel data-open={String(index === 0)}>
+					<button
+						class="deck__toggle"
+						type="button"
+						id={`direction-${design.index}-tab`}
+						aria-controls={`direction-${design.index}-body`}
+						aria-expanded={index === 0 ? "true" : "false"}
+						data-toggle
+					>
+						<span class="deck__strip">
+							<span class="deck__num">{design.index}</span>
+							<span class="deck__cat hud-label">{design.category}</span>
+							<span class="deck__state hud-label" aria-hidden="true">
+								<span class="deck__state-on">● Active</span>
+								<span class="deck__state-off">Open +</span>
+							</span>
+						</span>
+						<span class="deck__name">{design.title}</span>
 					</button>
-				</footer>
-			</article>
 
-			<nav class="work-selector" aria-label="Select a featured design">
-				<p class="selector-label">Select another direction</p>
-				<ol class="selector-list" role="list">
-					{designs.map((design, index) => (
-						<li hidden={index === 0} data-selector-item>
-							<button
-								class="compact-card terminal-button terminal-button--selector"
-								type="button"
-								data-accent={String(design.accent)}
-								data-category={design.category}
-								data-description={design.description}
-								data-index={design.index}
-								data-title={design.title}
-								aria-label={`Select ${design.title}`}
-							>
-								<span class="terminal-button__face">
-								<span class="compact-register">
-									<span class="compact-index">/{design.index}</span>
-									<span>{design.category}</span>
-								</span>
-								<span class:list={["compact-title", design.accent && "compact-title-accent"]}>
-									<span aria-hidden="true">&gt;_</span> {design.title}
-								</span>
-								<span class="compact-action">
-									<span class="status-dot" aria-hidden="true"></span>
-									Select now
-								</span>
-								</span>
-							</button>
-						</li>
-					))}
-				</ol>
-			</nav>
+					<div
+						class="deck__body"
+						id={`direction-${design.index}-body`}
+						role="region"
+						aria-labelledby={`direction-${design.index}-tab`}
+						inert={index !== 0}
+						data-body
+					>
+						<div class="deck__inner">
+							<figure class="deck__screen" role="img" aria-label={`Illustrative preview of the ${design.title} direction`}>
+								<span class="deck__screen-label hud-label" aria-hidden="true">Preview // WEB_{design.index}</span>
+								<div class="deck__viewport">
+									<DesignMockup kind={design.kind} />
+									<span class="deck__scan" aria-hidden="true"></span>
+								</div>
+							</figure>
+
+							<div class="deck__specs">
+								<h3 class="deck__title">{design.title}</h3>
+								<p class="deck__desc">{design.description}</p>
+
+								<dl class="deck__grid">
+									{design.specs.map(([label, value]) => (
+										<div>
+											<dt class="hud-label">{label}</dt>
+											<dd>{value}</dd>
+										</div>
+									))}
+								</dl>
+
+								<ul class="deck__meters" aria-label="Direction profile">
+									{design.meters.map(([label, value]) => (
+										<li>
+											<span class="hud-label">{label}</span>
+											<span class="hud-meter" role="img" aria-label={`${label}: ${value} out of 10`}>
+												{Array.from({ length: 10 }, (_, segment) => (
+													<span class:list={[segment < value && "is-on"]} style={`--s:${segment}`}></span>
+												))}
+											</span>
+											<span class="deck__meter-value hud-label">{String(value).padStart(2, "0")}</span>
+										</li>
+									))}
+								</ul>
+
+								<div class="deck__foot">
+									<ul class="deck__palette" aria-label="Palette">
+										{design.palette.map((color) => (
+											<li style={`--swatch:${color}`}><span class="sr-only">{color}</span></li>
+										))}
+									</ul>
+									<button class="terminal-button" type="button" aria-label={`Show more about ${design.title}`}>
+										<span class="terminal-button__face"><span aria-hidden="true">&gt;_</span> Show more</span>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</article>
+			))}
 		</div>
 	</div>
 </section>
 
 <script>
-	const workSection = document.querySelector<HTMLElement>("#work");
+	const deck = document.querySelector<HTMLElement>("#work [data-deck]");
 
-	if (workSection) {
-		const activeIndex = workSection.querySelector<HTMLElement>("[data-active-index]");
-		const activeCategory = workSection.querySelector<HTMLElement>("[data-active-category]");
-		const activeTitle = workSection.querySelector<HTMLElement>("[data-active-title]");
-		const activeDescription = workSection.querySelector<HTMLElement>("[data-active-description]");
-		const activeCode = workSection.querySelector<HTMLElement>("[data-active-code]");
-		const showMore = workSection.querySelector<HTMLButtonElement>("[data-show-more]");
-		const selectorItems = Array.from(workSection.querySelectorAll<HTMLElement>("[data-selector-item]"));
+	if (deck) {
+		const panels = [...deck.querySelectorAll<HTMLElement>("[data-panel]")];
+		const toggles = panels.map((panel) => panel.querySelector<HTMLButtonElement>("[data-toggle]")!);
+		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-		const selectDesign = (button: HTMLButtonElement) => {
-			const { index, category, title, description, accent } = button.dataset;
-
-			if (!index || !category || !title || !description || !activeIndex || !activeCategory || !activeTitle || !activeDescription || !activeCode) {
-				return;
-			}
-
-			activeIndex.textContent = `/${index}`;
-			activeCategory.textContent = category;
-			activeTitle.textContent = title;
-			activeDescription.textContent = description;
-			activeCode.textContent = `WEB_${index}`;
-			activeTitle.classList.toggle("card-title-accent", accent === "true");
-			showMore?.setAttribute("aria-label", `Show more about ${title}`);
-
-			selectorItems.forEach((item) => {
-				const itemButton = item.querySelector<HTMLButtonElement>(".compact-card");
-				item.hidden = itemButton?.dataset.index === index;
+		const open = (target: HTMLElement) => {
+			if (target.dataset.open === "true") return;
+			panels.forEach((panel, index) => {
+				const active = panel === target;
+				panel.dataset.open = String(active);
+				toggles[index].setAttribute("aria-expanded", String(active));
+				panel.querySelector<HTMLElement>("[data-body]")!.inert = !active;
 			});
-
-			activeTitle.focus({ preventScroll: true });
+			if (!reduce.matches) {
+				target.classList.remove("is-booting");
+				void target.offsetWidth;
+				target.classList.add("is-booting");
+			}
 		};
 
-		workSection.querySelectorAll<HTMLButtonElement>(".compact-card").forEach((button) => {
-			button.addEventListener("click", () => selectDesign(button));
+		toggles.forEach((toggle, index) => {
+			toggle.addEventListener("click", () => open(panels[index]));
+			toggle.addEventListener("keydown", (event) => {
+				const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+				if (!step) return;
+				event.preventDefault();
+				const next = (index + step + panels.length) % panels.length;
+				toggles[next].focus();
+				open(panels[next]);
+			});
+		});
+
+		deck.addEventListener("animationend", (event) => {
+			if (event.animationName.includes("deck-boot")) (event.target as HTMLElement).closest("[data-panel]")?.classList.remove("is-booting");
 		});
 	}
 </script>
 
 <style>
-	.work-section {
-		--work-bg: var(--color-section-surface);
-		--work-surface: #0d100e;
-		--work-elevated: #151916;
-		--work-border: rgb(226 226 228 / 42%);
-		--work-muted: rgb(226 226 228 / 68%);
-		--work-accent: var(--color-electric-lime);
-		overflow: hidden;
-		border-block: 0.5px solid var(--work-border);
-		background: var(--work-bg);
-		padding: clamp(1.75rem, 2.6vw, 2.5rem) clamp(1.25rem, 3vw, 3rem);
+	.work {
+		position: relative;
+		overflow: clip;
+		padding: clamp(4rem, 7vw, 6.5rem) clamp(1.25rem, 4vw, 4rem);
+		background:
+			radial-gradient(circle, rgb(226 226 228 / 9%) 1px, transparent 1.5px) 0 0 / 22px 22px,
+			radial-gradient(ellipse 40% 50% at 8% 30%, rgb(25 64 247 / 30%), transparent 70%),
+			radial-gradient(ellipse 45% 55% at 95% 85%, rgb(255 61 187 / 18%), transparent 70%),
+			#060714;
+		border-top: 2px solid var(--color-plasma);
+		box-shadow: 0 -30px 60px rgb(1 2 7 / 60%);
 	}
 
-	.work-shell {
+	.work__shell {
+		position: relative;
 		width: min(100%, 1600px);
 		margin-inline: auto;
 	}
 
-	.work-header {
+	@media (min-width: 1024px) {
+		.work__shell {
+			padding-right: clamp(1rem, 3vw, 3rem);
+		}
+	}
+
+	.work-head .hud-head__index {
+		-webkit-text-stroke-color: var(--color-plasma);
+		text-shadow: 0 0 40px rgb(255 61 187 / 30%);
+	}
+
+	.work-head .hud-head__kicker {
+		color: var(--color-plasma);
+	}
+
+	.work-head .hud-head__title {
+		max-width: 16ch;
+	}
+
+	/* ---------- intro ---------- */
+	.work__intro {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
 		align-items: end;
-		gap: 2rem;
-		padding-bottom: clamp(1rem, 1.8vw, 1.5rem);
-		border-bottom: 1px solid var(--work-border);
+		gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+		margin: clamp(1.75rem, 3vw, 2.5rem) 0;
 	}
 
-	.work-title {
-		display: flex;
-		align-items: baseline;
-		gap: clamp(0.75rem, 1.6vw, 1.5rem);
+	.work__lead {
 		margin: 0;
+		color: #fff;
 		font-family: var(--font-title);
-		font-size: clamp(1.25rem, 2.15vw, 2rem);
-		font-weight: 400;
-		line-height: 1.15;
-		letter-spacing: 0.06em;
+		font-size: clamp(1.3rem, 2.2vw, 2rem);
+		font-weight: 800;
+		line-height: 1.1;
 		text-transform: uppercase;
 	}
 
-	.work-title span {
-		color: var(--color-signal-blue);
+	.work__lead span {
+		color: var(--color-plasma);
 	}
 
-	.card-index,
-	.card-title-accent,
-	.compact-index,
-	.compact-title-accent {
-		color: var(--work-accent);
+	.work__sub {
+		max-width: 44ch;
+		margin: 0;
+		color: rgb(226 226 228 / 72%);
+		line-height: 1.6;
 	}
 
-	.work-title strong {
-		max-width: 26ch;
-		color: var(--color-grey);
-		font-weight: 400;
-	}
-
-	.work-register {
+	.work__hint {
 		display: flex;
-		gap: 1rem;
+		align-items: center;
+		gap: 0.4rem;
 		margin: 0;
-		color: var(--work-muted);
-		font-family: var(--font-accent);
-		font-size: 0.75rem;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
+		color: rgb(226 226 228 / 55%);
+		white-space: nowrap;
 	}
 
-	.work-intro {
+	.work__hint kbd {
 		display: grid;
-		align-content: center;
-		gap: 0.9rem;
-		padding: clamp(1rem, 2vw, 1.75rem);
-		border-left: 1px solid var(--work-border);
-	}
-
-	.intro-label {
-		color: var(--work-accent);
-		font-family: var(--font-accent);
-		font-size: 0.75rem;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-	}
-
-	.work-intro h3 {
-		max-width: 18ch;
-		margin: 0;
+		min-width: 1.6rem;
+		height: 1.6rem;
+		place-items: center;
+		border: 1px solid var(--hud-line-strong);
 		color: var(--color-grey);
-		font-family: var(--font-title);
-		font-size: clamp(1.2rem, 1.8vw, 1.65rem);
-		font-weight: 500;
-		line-height: 1.25;
-		letter-spacing: 0.025em;
-		text-transform: uppercase;
+		font-family: inherit;
 	}
 
-	.work-intro p {
-		max-width: 38ch;
-		margin: 0;
-		color: var(--work-muted);
-		font-family: var(--font-body);
-		font-size: 1rem;
-		line-height: 1.55;
+	/* ---------- deck (desktop: horizontal expanding modules) ---------- */
+	.deck {
+		display: flex;
+		height: clamp(34rem, 66vh, 40rem);
+		gap: 0.75rem;
 	}
 
-	.work-register span + span::before {
-		margin-right: 1rem;
-		color: var(--work-accent);
-		content: "//";
-	}
-
-	.work-layout {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		align-items: stretch;
-		gap: clamp(1rem, 2vw, 1.5rem);
-		margin-top: clamp(1rem, 1.8vw, 1.5rem);
-	}
-
-	.work-card {
+	.deck__panel {
+		--cut: 20px;
 		position: relative;
-		border: 1px solid var(--work-border);
-		background: var(--work-surface);
+		display: grid;
+		min-width: 0;
+		flex: 1 1 0;
+		grid-template-rows: 3.25rem minmax(0, 1fr);
+		overflow: hidden;
+		background: #0a0c1f;
+		clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+		transition: flex-grow 650ms cubic-bezier(0.7, 0, 0.2, 1);
 	}
 
-	.work-card::before,
-	.work-card::after {
+	.deck__panel::after {
 		position: absolute;
-		z-index: 5;
-		width: 1.1rem;
-		height: 1.1rem;
+		inset: 0;
+		z-index: 4;
+		border: 1px solid var(--hud-line-strong);
 		content: "";
 		pointer-events: none;
+		transition: border-color 250ms ease;
 	}
 
-	.work-card::before {
-		top: -1px;
-		left: -1px;
-		border-top: 2px solid var(--work-accent);
-		border-left: 2px solid var(--work-accent);
+	.deck__panel[data-open="true"] {
+		flex-grow: 5.2;
 	}
 
-	.work-card::after {
-		right: -1px;
-		bottom: -1px;
-		border-right: 2px solid var(--work-accent);
-		border-bottom: 2px solid var(--work-accent);
+	.deck__panel[data-open="true"]::after {
+		border-color: var(--color-electric-lime);
 	}
 
-	.work-card-active {
+	.deck__panel[data-open="false"]:hover::after {
+		border-color: var(--color-plasma);
+	}
+
+	/* The toggle covers the whole closed module, and shrinks to a header strip once open. */
+	.deck__toggle {
+		position: absolute;
+		inset: 0 0 auto;
+		z-index: 3;
 		display: flex;
-		min-width: 0;
+		height: 100%;
 		flex-direction: column;
-		border-color: var(--work-accent);
-		box-shadow: 4px 4px 0 var(--work-accent), 0 16px 38px rgb(1 2 7 / 45%);
-		transition: transform 180ms ease;
+		padding: 0;
+		color: var(--color-grey);
+		text-align: left;
+		background: linear-gradient(to top, #070818 18%, rgb(7 8 24 / 80%) 55%, rgb(7 8 24 / 55%));
+		border: 0;
+		cursor: pointer;
+		transition: background-color 250ms ease;
 	}
 
-	.card-register,
-	.card-footer {
-		display: grid;
+	.deck__panel[data-open="true"] .deck__toggle {
+		height: 3.25rem;
+		background: var(--color-electric-lime);
+		color: #000;
+		cursor: default;
+	}
+
+	.deck__toggle:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: -4px;
+	}
+
+	.deck__strip {
+		display: flex;
+		height: 3.25rem;
+		flex: none;
 		align-items: center;
-		font-family: var(--font-accent);
-		font-size: 0.75rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-	}
-
-	.card-register {
-		grid-template-columns: auto 1fr auto;
 		gap: 0.9rem;
-		min-height: 2.9rem;
-		padding: 0.65rem 1rem;
-		border-bottom: 1px solid var(--work-border);
-		color: var(--work-muted);
+		padding: 0 1rem;
+		border-bottom: 1px solid var(--hud-line);
 	}
 
-	.card-index {
-		font-weight: 700;
+	.deck__num {
+		font-family: var(--font-title);
+		font-size: 1.1rem;
+		font-weight: 900;
+		color: var(--color-electric-lime);
 	}
 
-	.card-category {
+	.deck__panel[data-open="true"] .deck__num {
+		color: #000;
+	}
+
+	.deck__cat,
+	.deck__state {
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
 
-	.card-status,
-	.compact-action {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		white-space: nowrap;
+	.deck__panel[data-open="false"] .deck__cat {
+		display: none;
 	}
 
-	.card-status-selected {
-		color: var(--work-accent);
+	.deck__state {
+		margin-left: auto;
+		font-weight: 700;
 	}
 
-	.status-dot {
-		display: inline-block;
-		width: 0.42rem;
-		aspect-ratio: 1;
-		flex: none;
-		border-radius: 50%;
-		background: currentColor;
-	}
+	.deck__state-on { display: none; }
+	.deck__panel[data-open="true"] .deck__state-on { display: inline; }
+	.deck__panel[data-open="true"] .deck__state-off { display: none; }
+	.deck__panel[data-open="false"] .deck__state-off { color: var(--color-plasma); }
 
-	.card-status-selected .status-dot {
-		box-shadow: 0 0 8px currentColor;
-		animation: selected-pulse 1.15s ease-in-out infinite;
-	}
-
-	.work-visual {
-		position: relative;
-		height: clamp(8.5rem, 11vw, 10.5rem);
-		overflow: hidden;
-		border-bottom: 1px solid var(--work-border);
-		background: var(--color-blue);
-	}
-
-	.work-image {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: center 34%;
-		filter: saturate(0.8) contrast(1.08);
-		transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 180ms ease;
-	}
-
-	.work-image-glitch {
-		position: absolute;
-		inset: 0;
-		opacity: 0;
-		filter: contrast(1.45) saturate(1.65) hue-rotate(58deg);
-		mix-blend-mode: screen;
-		pointer-events: none;
-	}
-
-	.work-scanlines {
-		position: absolute;
-		inset: 0;
-		background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgb(1 2 7 / 16%) 4px);
-		pointer-events: none;
-	}
-
-	.visual-code {
-		position: absolute;
-		right: 0.75rem;
-		bottom: 0.65rem;
-		padding: 0.25rem 0.45rem;
-		border: 1px solid rgb(193 250 11 / 46%);
-		background: rgb(1 2 7 / 78%);
-		color: var(--work-accent);
-		font-family: var(--font-accent);
-		font-size: 0.7rem;
-		letter-spacing: 0.12em;
-	}
-
-	.card-content {
-		display: grid;
-		align-content: start;
-		gap: 0.55rem;
-		padding: clamp(0.85rem, 1.5vw, 1.15rem);
-	}
-
-	.card-title,
-	.compact-title {
-		margin: 0;
+	.deck__name {
+		margin: auto 0 1.25rem 1rem;
+		color: #fff;
 		font-family: var(--font-title);
-		font-weight: 500;
-		line-height: 1.2;
-		letter-spacing: 0.035em;
+		font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+		font-weight: 900;
+		line-height: 1.05;
 		text-transform: uppercase;
+		writing-mode: vertical-rl;
+		transform: rotate(180deg);
+		max-height: calc(100% - 5.5rem);
+		transition: opacity 200ms ease, transform 300ms var(--hud-ease);
 	}
 
-	.card-title {
-		max-width: 24ch;
-		color: var(--color-grey);
-		font-size: clamp(1.05rem, 1.35vw, 1.3rem);
-		outline: none;
+	.deck__panel[data-open="false"]:hover .deck__name {
+		transform: rotate(180deg) translateY(6px);
 	}
 
-	.card-content p {
-		display: -webkit-box;
-		max-width: 66ch;
+	.deck__panel[data-open="true"] .deck__name {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	/* ---------- body ---------- */
+	.deck__body {
+		grid-row: 2;
+		min-height: 0;
 		overflow: hidden;
-		margin: 0;
-		color: var(--work-muted);
-		font-family: var(--font-body);
-		font-size: 0.95rem;
-		line-height: 1.5;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
 	}
 
-	.card-footer {
-		grid-template-columns: 1fr auto;
-		gap: 1rem;
-		margin-top: auto;
-		padding: 0.5rem clamp(0.85rem, 1.5vw, 1.15rem);
-		border-top: 1px solid var(--work-border);
-		background: var(--work-elevated);
-		color: var(--work-muted);
+	.deck__inner {
+		display: grid;
+		width: max(100%, 50rem);
+		height: 100%;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		gap: clamp(1rem, 2vw, 1.75rem);
+		padding: clamp(1rem, 1.8vw, 1.5rem);
 	}
 
-
-
-
-	.work-card-active:hover {
-		transform: translateY(-4px);
+	.deck__panel[data-open="false"] .deck__inner {
+		filter: saturate(0.4);
 	}
 
-	.work-card-active:hover .work-image-main {
-		filter: saturate(1.08) contrast(1.16);
-		transform: scale(1.045);
+	.deck__panel[data-open="true"] .deck__specs > * {
+		animation: deck-in 500ms var(--hud-ease) both;
+		animation-delay: calc(250ms + var(--i, 0) * 60ms);
 	}
 
-	.work-card-active:hover .work-image-glitch {
-		animation: work-glitch 640ms steps(1, end) 1;
-	}
+	.deck__specs > :nth-child(2) { --i: 1; }
+	.deck__specs > :nth-child(3) { --i: 2; }
+	.deck__specs > :nth-child(4) { --i: 3; }
+	.deck__specs > :nth-child(5) { --i: 4; }
 
-	.work-selector {
-		display: flex;
-		min-width: 0;
-		flex-direction: column;
-		border-left: 1px solid var(--work-border);
-		padding-left: clamp(1rem, 2vw, 1.5rem);
-	}
-
-	.selector-label {
-		margin: 0 0 0.75rem;
-		color: var(--work-muted);
-		font-family: var(--font-accent);
-		font-size: 0.75rem;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-	}
-
-	.selector-list {
+	.deck__screen {
+		position: relative;
 		display: grid;
 		min-height: 0;
-		flex: 1;
-		grid-template-rows: repeat(3, minmax(0, 1fr));
-		gap: clamp(0.75rem, 1.4vw, 1rem);
+		align-content: center;
+		margin: 0;
+	}
+
+	.deck__screen-label {
+		margin-bottom: 0.6rem;
+		color: var(--color-plasma);
+		font-size: 0.7rem;
+	}
+
+	.deck__viewport {
+		position: relative;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		border: 1px solid var(--hud-line-strong);
+		box-shadow: 0 30px 60px rgb(0 0 0 / 50%), 0 0 0 6px rgb(226 226 228 / 4%);
+	}
+
+	.deck__viewport::before,
+	.deck__viewport::after {
+		position: absolute;
+		z-index: 2;
+		width: 18px;
+		height: 18px;
+		content: "";
+		pointer-events: none;
+	}
+
+	.deck__viewport::before {
+		top: 6px;
+		left: 6px;
+		border-top: 2px solid var(--color-electric-lime);
+		border-left: 2px solid var(--color-electric-lime);
+	}
+
+	.deck__viewport::after {
+		right: 6px;
+		bottom: 6px;
+		border-right: 2px solid var(--color-electric-lime);
+		border-bottom: 2px solid var(--color-electric-lime);
+	}
+
+	.deck__scan {
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(to bottom, transparent 0 46%, rgb(255 61 187 / 35%) 49%, rgb(255 61 187 / 0%) 52%) 0 -100% / 100% 200% no-repeat,
+			repeating-linear-gradient(to bottom, transparent 0 3px, rgb(1 2 7 / 10%) 3px 4px);
+		pointer-events: none;
+	}
+
+	.deck__panel.is-booting .deck__scan {
+		animation: deck-scan 900ms var(--hud-ease) 300ms 1 both;
+	}
+
+	.deck__panel.is-booting .deck__viewport {
+		animation: deck-boot 700ms steps(1, end) 200ms 1;
+	}
+
+	.deck__specs {
+		display: flex;
+		min-height: 0;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.deck__title {
+		margin: 0;
+		color: #fff;
+		font-family: var(--font-title);
+		font-size: clamp(1.3rem, 2vw, 1.9rem);
+		font-weight: 900;
+		line-height: 1;
+		text-transform: uppercase;
+	}
+
+	.deck__desc {
+		margin: 0;
+		color: rgb(226 226 228 / 72%);
+		font-size: 0.95rem;
+		line-height: 1.55;
+	}
+
+	.deck__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin: 0;
+		border-top: 1px solid var(--hud-line);
+		border-left: 1px solid var(--hud-line);
+	}
+
+	.deck__grid div {
+		padding: 0.55rem 0.7rem;
+		border-right: 1px solid var(--hud-line);
+		border-bottom: 1px solid var(--hud-line);
+	}
+
+	.deck__grid dt {
+		color: var(--color-plasma);
+		font-size: 0.66rem;
+	}
+
+	.deck__grid dd {
+		margin: 0.2rem 0 0;
+		color: #fff;
+		font-size: 0.9rem;
+	}
+
+	.deck__meters {
+		display: grid;
+		gap: 0.55rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.selector-list li {
-		min-height: 0;
-	}
-
-
-	.compact-register {
-		display: flex;
-		grid-column: 1 / -1;
+	.deck__meters li {
+		display: grid;
+		grid-template-columns: 5rem minmax(0, 1fr) 1.75rem;
+		align-items: center;
 		gap: 0.75rem;
-		color: var(--work-muted);
-		font-family: var(--font-accent);
-		font-size: 0.75rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		color: rgb(226 226 228 / 70%);
 	}
 
-	.compact-register span:last-child {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+	.deck__meter-value {
+		color: var(--color-electric-lime);
+		text-align: right;
 	}
 
-	.compact-title {
-		color: var(--color-grey);
-		font-size: clamp(1rem, 1.4vw, 1.25rem);
+	.deck__panel[data-open="true"] .hud-meter > span.is-on {
+		animation: meter-on 260ms steps(2) both;
+		animation-delay: calc(450ms + var(--s) * 45ms);
 	}
 
-	.compact-action {
-		align-self: end;
-		color: var(--work-muted);
-		font-family: var(--font-accent);
-		font-size: 0.72rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+	.deck__foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: auto;
 	}
 
-
-
-	@keyframes selected-pulse {
-		0%,
-		100% {
-			opacity: 1;
-		}
-
-		50% {
-			opacity: 0.25;
-		}
+	.deck__palette {
+		display: flex;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
-	@keyframes work-glitch {
-		0%,
-		100% {
-			opacity: 0;
-			clip-path: inset(0 0 100% 0);
-			transform: translate(0);
-		}
-
-		18% {
-			opacity: 0.65;
-			clip-path: inset(11% 0 64% 0);
-			transform: translate(9px, -2px);
-		}
-
-		42% {
-			opacity: 0.42;
-			clip-path: inset(55% 0 20% 0);
-			transform: translate(-8px, 1px);
-		}
-
-		68% {
-			opacity: 0.72;
-			clip-path: inset(76% 0 8% 0);
-			transform: translate(6px, -1px);
-		}
+	.deck__palette li {
+		width: 1.9rem;
+		height: 1.9rem;
+		border: 1px solid rgb(226 226 228 / 35%);
+		background: var(--swatch);
 	}
 
-	@media (max-width: 1023px) {
-		.work-layout {
-			grid-template-columns: minmax(13rem, 0.8fr) minmax(0, 1.2fr);
+	.deck__palette li + li {
+		margin-left: -4px;
+	}
+
+	@keyframes deck-in { from { opacity: 0; transform: translateY(12px); } }
+	@keyframes meter-on { from { opacity: 0; } }
+	@keyframes deck-scan { from { background-position: 0 -100%, 0 0; } to { background-position: 0 200%, 0 0; } }
+	@keyframes deck-boot {
+		0% { filter: brightness(2.2) contrast(1.4); clip-path: inset(48% 0 48% 0); }
+		25% { filter: hue-rotate(80deg); clip-path: inset(20% 0 30% 0); transform: translateX(-6px); }
+		50% { filter: none; clip-path: inset(0 0 0 0); transform: translateX(4px); }
+		75% { filter: brightness(1.4); transform: none; }
+	}
+
+	/* ---------- stacked accordion (tablet & mobile) ---------- */
+	@media (max-width: 1199px) {
+		.work__intro {
+			grid-template-columns: minmax(0, 1fr);
 		}
 
-		.work-intro {
-			grid-column: 1 / -1;
-			grid-template-columns: auto minmax(0, 1fr);
-			align-items: start;
-			border-bottom: 1px solid var(--work-border);
+		.work__hint {
+			display: none;
 		}
 
-		.work-intro h3 {
-			grid-column: 1;
+		.deck {
+			height: auto;
+			flex-direction: column;
 		}
 
-		.work-intro p {
-			grid-column: 2;
-			grid-row: 1 / span 2;
+		.deck__panel {
+			flex: none;
+			grid-template-rows: auto 0fr;
+			transition: grid-template-rows 550ms cubic-bezier(0.7, 0, 0.2, 1);
 		}
 
-		.compact-card {
-			grid-template-columns: 1fr;
+		.deck__panel[data-open="true"] {
+			grid-template-rows: auto 1fr;
 		}
 
-		.compact-action {
-			align-self: auto;
+		.deck__toggle,
+		.deck__panel[data-open="true"] .deck__toggle {
+			position: relative;
+			height: auto;
+		}
+
+		.deck__toggle {
+			background: transparent;
+		}
+
+		.deck__panel[data-open="false"] .deck__cat {
+			display: inline;
+		}
+
+		.deck__name {
+			display: none;
+		}
+
+		.deck__inner {
+			width: 100%;
+			height: auto;
 		}
 	}
 
 	@media (max-width: 767px) {
-		.work-header,
-		.work-layout {
+		.deck__inner {
 			grid-template-columns: minmax(0, 1fr);
 		}
 
-		.work-header {
-			gap: 1rem;
-		}
-
-		.work-title {
-			align-items: flex-start;
-		}
-
-		.work-register {
-			justify-content: space-between;
-		}
-
-		.work-selector {
-			border-top: 1px solid var(--work-border);
-			border-left: 0;
-			padding-top: 1.25rem;
-			padding-left: 0;
-		}
-
-		.work-intro {
-			grid-template-columns: minmax(0, 1fr);
-			border-bottom: 0;
-		}
-
-		.work-intro h3,
-		.work-intro p {
-			grid-column: auto;
-			grid-row: auto;
-		}
-
-		.selector-list {
-			grid-template-rows: none;
-		}
-
-		.compact-card {
-			min-height: 7rem;
-			grid-template-columns: minmax(0, 1fr) auto;
-		}
-	}
-
-	@media (max-width: 479px) {
-		.work-title {
-			flex-direction: column;
-		}
-
-		.card-register {
-			grid-template-columns: auto minmax(0, 1fr);
-		}
-
-		.card-status-selected {
-			grid-column: 1 / -1;
-		}
-
-		.card-footer {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.compact-card {
-			grid-template-columns: minmax(0, 1fr);
+		.deck__cat {
+			font-size: 0.68rem;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.card-status-selected .status-dot,
-		.work-card-active:hover .work-image-glitch {
-			animation: none;
-		}
-
-		.work-card-active,
-		.work-image,
-		.compact-card {
+		.deck__panel,
+		.deck__name {
 			transition: none;
 		}
 
-		.work-card-active:hover,
-		.work-card-active:hover .work-image-main {
-			transform: none;
+		.deck__panel[data-open="true"] .deck__specs > *,
+		.deck__panel[data-open="true"] .hud-meter > span.is-on,
+		.deck__panel.is-booting .deck__scan,
+		.deck__panel.is-booting .deck__viewport {
+			animation: none;
 		}
 	}
 </style>

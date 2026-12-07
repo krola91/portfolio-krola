@@ -2,6 +2,21 @@
 
 Usar este perfil al continuar el proyecto `krola-portafolio`, o cuando el usuario pida explícitamente una variante de su portafolio de diseño web con IA y ciberseguridad. Es una instantánea de sus decisiones de diseño; respetar las solicitudes nuevas del usuario cuando contradigan este documento.
 
+## Home v2 — Robotic HUD (diciembre 2026)
+
+Esta sección **reemplaza** las descripciones de Navbar, Hero, Process, Work, The Lab y Movimiento que aparecen más abajo para la portada. Paleta y botones Retro Terminal Chassis se mantienen.
+
+- **Orden:** `Boot` (overlay de arranque, 1 vez por sesión vía `sessionStorage`, se omite con movimiento reducido) → `HudRail` (riel fijo derecho ≥1024px: % de scroll, sección activa, anclas) → `Hero` → `Ticker` (dos cintas cruzadas: servicios en lima / stack en azul con texto outline) → `Process` → `Work` → `TheLab` → `Outro` (#contact: cinta azul, "LET'S BUILD THE FUTURE_", pie).
+- **Cabeceras de sección:** clase global `.hud-head` (índice gigante outline 01/02/03, kicker mono signal-blue, H2 Orbitron 900 con `<em>` en lima, tag de estado, regla con ticks y segmento lima).
+- **Navbar:** marca KROLA_, rol con scramble, enlaces `[01] Process / [02] Work / [03] Lab / Observatory`, estado de disponibilidad. Los enlaces activos reciben `aria-current`.
+- **Hero:** titular DESIGN (blanco) / BEYOND (lima con ráfagas glitch) / LIMITS (outline que se rellena al hover); entrada con barrido de bloque por línea. Derecha: "núcleo" HUD — disco azul con scanlines, anillos SVG con ticks y arcos girando, calavera flotante (hover → wireframe + glitch), marco de esquinas, línea de escaneo, tres anotaciones (Optics / Core / Shell), sello rotatorio. Barra inferior de telemetría con 3 servicios + estado y hora local. Parallax de puntero y salida con scroll.
+- **Process:** pipeline de 5 pasos con raíl que se rellena con el scroll (horizontal en desktop, vertical en móvil); nodos hexagonales y cards con esquinas cortadas (`.hud-frame`) que se "encienden". Process queda fijado hasta que las 5 cards se encienden: con `data-process-hold="on"` en `main`, `#work` recibe un margen superior (110vh desktop / 45vh móvil) y el raíl termina justo cuando Work entra.
+- **Color secundario:** `--color-plasma: #ff3dbb` (magenta, eco de la calavera). Solo para acentos, etiquetas, hover y estados vivos; nunca para CTA.
+- **Work:** "deck" de 4 módulos que se expanden (horizontal ≥1200px, acordeón vertical debajo). Cada módulo tiene un mockup vivo en HTML/CSS (`design-mockup.astro`: enterprise bento, glass, neo dark, editorial), ficha de especificaciones, medidores segmentados (`.hud-meter`) y paleta. Teclado: flechas cambian de módulo; los cuerpos cerrados llevan `inert`.
+- **The Lab:** consola bento de 12 columnas: briefing, monitor 3D inclinado con metadatos reales del catálogo KEV, 4 módulos con cifras reales (KEV, actores, incidentes geopolíticos, casos de malware) que cuentan al entrar y enlazan a cada módulo del Observatory, carrusel de especímenes de malware (imágenes tramadas del atlas) y un radar decorativo marcado como "Visual".
+- **Scroll (`src/scripts/home-scroll.ts`):** apilado con pin de Process/Work/Lab; el panel cubierto se escala a 0.93 y se oscurece con `.panel-veil` (no usar opacidad: deja ver el panel de detrás). Las anclas internas se resuelven contra el `pin-spacer`.
+- **No inventar métricas:** las cifras visibles salen del propio contenido (05 fases, 04 direcciones, EXP_01).
+
 ## Dirección y objetivo
 
 - Dirección dominante: **Acid Terminal** con acento electric-lime, base azul/carbón y detalles técnicos limpios.

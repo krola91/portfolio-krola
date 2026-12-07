@@ -1,0 +1,126 @@
+---
+import Ticker from "./ticker.astro";
+
+const year = new Date().getFullYear();
+---
+
+<section id="contact" class="outro" aria-labelledby="outro-title">
+	<Ticker variant="outro" />
+
+	<div class="outro__inner">
+		<p class="outro__kicker hud-label">// End of transmission</p>
+		<h2 id="outro-title" class="outro__title">
+			<span class="outro__line" data-outro-line>Let's build</span>
+			<span class="outro__line outro__line--lime" data-outro-line>the future<span class="outro__cursor" aria-hidden="true">_</span></span>
+		</h2>
+
+		<div class="outro__row">
+			<p class="outro__copy">
+				<span class="hud-dot" aria-hidden="true"></span>
+				Available for freelance — AI web design, art direction and cybersecurity.
+			</p>
+			<a class="terminal-button" href="#hero">
+				<span class="terminal-button__face"><span aria-hidden="true">&gt;_</span> Back to top <span aria-hidden="true">↑</span></span>
+			</a>
+		</div>
+	</div>
+
+	<footer class="outro__footer hud-label">
+		<span>© {year} Carolina Vallejo — Krola</span>
+		<span>Designed &amp; coded with AI + Astro + GSAP</span>
+		<span>KROLA//OS v2.6</span>
+	</footer>
+</section>
+
+<style>
+	.outro {
+		position: relative;
+		z-index: 4;
+		overflow: clip;
+		background:
+			linear-gradient(var(--hud-grid) 1px, transparent 1px) 0 0 / 56px 56px,
+			linear-gradient(90deg, var(--hud-grid) 1px, transparent 1px) 0 0 / 56px 56px,
+			radial-gradient(ellipse 60% 80% at 50% 120%, rgb(25 64 247 / 45%), transparent 70%),
+			var(--color-dark);
+	}
+
+	.outro__inner {
+		width: min(100%, 1600px);
+		margin-inline: auto;
+		padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 4vw, 4rem) clamp(3rem, 6vw, 5rem);
+	}
+
+	@media (min-width: 1024px) {
+		.outro__inner {
+			padding-right: clamp(4rem, 7vw, 7rem);
+		}
+	}
+
+	.outro__kicker {
+		margin: 0;
+		color: var(--color-signal-blue);
+	}
+
+	.outro__title {
+		margin: 1.25rem 0 0;
+		color: #fff;
+		font-family: var(--font-title);
+		font-size: clamp(2.6rem, 9vw, 9.5rem);
+		font-weight: 900;
+		line-height: 0.88;
+		letter-spacing: -0.055em;
+		text-transform: uppercase;
+	}
+
+	.outro__line {
+		display: block;
+	}
+
+	.outro__line--lime {
+		color: var(--color-electric-lime);
+		text-shadow: 0 0 40px rgb(193 250 11 / 30%);
+	}
+
+	.outro__cursor {
+		animation: hud-blink 1s steps(2, jump-none) infinite;
+	}
+
+	.outro__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem 2rem;
+		margin-top: clamp(2rem, 4vw, 3.5rem);
+		padding-top: clamp(1.25rem, 2vw, 1.75rem);
+		border-top: 1px solid var(--hud-line-strong);
+	}
+
+	.outro__copy {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		max-width: 44ch;
+		margin: 0;
+		color: rgb(226 226 228 / 80%);
+		font-size: 1.05rem;
+		line-height: 1.5;
+	}
+
+	.outro__footer {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.75rem 2rem;
+		padding: 1.1rem clamp(1.25rem, 4vw, 4rem);
+		border-top: 1px solid var(--hud-line);
+		color: rgb(226 226 228 / 58%);
+		font-size: 0.72rem;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.outro__cursor {
+			animation: none;
+		}
+	}
+</style>

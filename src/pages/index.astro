@@ -1,14 +1,63 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Boot from "../components/home/boot.astro";
+import HudRail from "../components/home/hud-rail.astro";
 import Hero from "../components/home/hero.astro";
+import Ticker from "../components/home/ticker.astro";
 import Process from "../components/home/process.astro";
 import Work from "../components/home/work.astro";
 import TheLab from "../components/home/the-lab.astro";
+import Outro from "../components/home/outro.astro";
 ---
 
 <BaseLayout>
+	<Boot />
+	<HudRail />
 	<Hero />
+	<Ticker />
 	<Process />
 	<Work />
 	<TheLab />
+	<Outro />
 </BaseLayout>
+
+<script>
+	import "../scripts/home-scroll";
+</script>
+
+<style>
+	:global(#main-content) {
+		isolation: isolate;
+	}
+
+	:global(#process),
+	:global(#work),
+	:global(#the-lab) {
+		position: relative;
+		transform-origin: 50% 0;
+	}
+
+	:global(.panel-veil) {
+		position: absolute;
+		inset: 0;
+		z-index: 60;
+		background: var(--color-dark);
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	/* Empty runway before Work: Process stays pinned while its pipeline completes. */
+	:global([data-process-hold="on"] #work) {
+		margin-top: 110vh;
+	}
+
+	@media (max-width: 1023px) {
+		:global([data-process-hold="on"] #work) {
+			margin-top: 45vh;
+		}
+	}
+
+	:global(#process) { z-index: 1; }
+	:global(#work) { z-index: 2; }
+	:global(#the-lab) { z-index: 3; }
+</style>

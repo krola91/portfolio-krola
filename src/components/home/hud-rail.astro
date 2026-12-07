@@ -1,0 +1,135 @@
+---
+const stops = [
+	{ id: "hero", label: "Start" },
+	{ id: "process", label: "Process" },
+	{ id: "work", label: "Work" },
+	{ id: "the-lab", label: "Lab" },
+	{ id: "contact", label: "Contact" },
+];
+---
+
+<nav class="hud-rail" aria-label="Scroll progress">
+	<p class="hud-rail__pct hud-label" aria-hidden="true"><span data-rail-pct>000</span>%</p>
+	<ol class="hud-rail__list">
+		{stops.map((stop, index) => (
+			<li>
+				<a class="hud-rail__link" href={`#${stop.id}`} data-rail-link={stop.id}>
+					<span class="hud-rail__label hud-label">{String(index).padStart(2, "0")} {stop.label}</span>
+					<span class="hud-rail__tick" aria-hidden="true"></span>
+				</a>
+			</li>
+		))}
+	</ol>
+	<span class="hud-rail__track" aria-hidden="true"><span data-rail-fill></span></span>
+	<p class="hud-rail__scroll hud-label" aria-hidden="true">Scroll to discover</p>
+</nav>
+
+<style>
+	.hud-rail {
+		display: none;
+	}
+
+	@media (min-width: 1024px) {
+		.hud-rail {
+			position: fixed;
+			top: 50%;
+			right: clamp(0.75rem, 1.4vw, 1.5rem);
+			z-index: 40;
+			display: grid;
+			justify-items: end;
+			gap: 1rem;
+			transform: translateY(-50%);
+		}
+	}
+
+	.hud-rail__pct {
+		margin: 0;
+		color: var(--color-electric-lime);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.hud-rail__list {
+		position: relative;
+		display: grid;
+		gap: 0.35rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.hud-rail__link {
+		display: flex;
+		min-height: 1.9rem;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.6rem;
+		color: rgb(226 226 228 / 70%);
+		text-decoration: none;
+	}
+
+	.hud-rail__label {
+		padding: 0.2rem 0.4rem;
+		background: rgb(1 2 7 / 80%);
+		font-size: 0.68rem;
+		opacity: 0;
+		transform: translateX(6px);
+		transition: opacity 200ms ease, transform 200ms var(--hud-ease);
+	}
+
+	.hud-rail__tick {
+		width: 14px;
+		height: 2px;
+		background: rgb(226 226 228 / 50%);
+		transition: width 260ms var(--hud-ease), background-color 260ms ease;
+	}
+
+	.hud-rail__link:hover .hud-rail__label,
+	.hud-rail__link:focus-visible .hud-rail__label {
+		opacity: 1;
+		transform: none;
+	}
+
+	.hud-rail__link[aria-current="true"] {
+		color: var(--color-electric-lime);
+	}
+
+	.hud-rail__link[aria-current="true"] .hud-rail__tick {
+		width: 30px;
+		background: var(--color-electric-lime);
+		box-shadow: 0 0 10px rgb(193 250 11 / 60%);
+	}
+
+	.hud-rail__link:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
+
+	.hud-rail__track {
+		width: 2px;
+		height: 4.5rem;
+		margin-right: 6px;
+		background: var(--hud-line-strong);
+	}
+
+	.hud-rail__track span {
+		display: block;
+		height: 100%;
+		background: var(--color-electric-lime);
+		transform: scaleY(var(--rail-progress, 0));
+		transform-origin: top;
+	}
+
+	.hud-rail__scroll {
+		margin: 0;
+		color: rgb(226 226 228 / 55%);
+		font-size: 0.62rem;
+		writing-mode: vertical-rl;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hud-rail__label,
+		.hud-rail__tick {
+			transition: none;
+		}
+	}
+</style>

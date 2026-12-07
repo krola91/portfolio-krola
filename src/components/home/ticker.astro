@@ -1,0 +1,177 @@
+---
+interface Props {
+	variant?: "cross" | "outro";
+}
+
+const { variant = "cross" } = Astro.props;
+
+const services = ["AI web design", "Art direction", "Cybersecurity", "LLM-ready SEO", "Edge deployment", "Motion systems"];
+const stack = ["Astro", "GSAP", "Tailwind CSS", "TypeScript", "Vercel", "AI tooling"];
+const outro = ["Let's build the future together"];
+
+const rows = variant === "cross"
+	? [
+		{ items: services, tone: "lime", direction: 1 },
+		{ items: stack, tone: "dark", direction: -1 },
+	]
+	: [{ items: outro, tone: "blue", direction: 1 }];
+---
+
+<div class:list={["ticker", `ticker--${variant}`]} aria-hidden="true" data-ticker>
+	{rows.map((row) => (
+		<div class:list={["ticker__band", `ticker__band--${row.tone}`]} data-ticker-band data-direction={row.direction}>
+			<div class="ticker__track" data-ticker-track>
+				{[0, 1].map(() => (
+					<div class="ticker__group">
+						{[...row.items, ...row.items].map((item) => (
+							<span class="ticker__item">
+								{item}
+								<svg class="ticker__star" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z" /></svg>
+							</span>
+						))}
+					</div>
+				))}
+			</div>
+		</div>
+	))}
+</div>
+
+<style>
+	.ticker {
+		position: relative;
+		z-index: 4;
+		overflow: clip;
+		pointer-events: none;
+	}
+
+	.ticker--cross {
+		display: grid;
+		height: clamp(7rem, 12vw, 10rem);
+		place-items: center;
+		margin-block: clamp(-4.5rem, -6vw, -3rem);
+		overflow: visible;
+	}
+
+	.ticker--cross .ticker__band {
+		grid-area: 1 / 1;
+		width: 110%;
+	}
+
+	.ticker--cross .ticker__band--lime {
+		z-index: 2;
+		transform: rotate(-3deg);
+	}
+
+	.ticker--cross .ticker__band--dark {
+		transform: rotate(2.5deg);
+	}
+
+	.ticker__band {
+		overflow: hidden;
+		padding-block: clamp(0.7rem, 1.2vw, 1rem);
+	}
+
+	.ticker__band--lime {
+		color: #000;
+		background: var(--color-electric-lime);
+		box-shadow: 0 10px 40px rgb(1 2 7 / 50%);
+	}
+
+	.ticker__band--dark {
+		color: transparent;
+		background: var(--color-blue);
+		border-block: 1px solid var(--color-super-light-blue);
+	}
+
+	.ticker__band--dark .ticker__item {
+		-webkit-text-stroke: 1px var(--color-grey);
+	}
+
+	.ticker__band--dark .ticker__star {
+		fill: var(--color-electric-lime);
+	}
+
+	.ticker__band--blue {
+		color: #fff;
+		background: var(--color-super-light-blue);
+	}
+
+	.ticker__band--blue .ticker__star {
+		fill: var(--color-electric-lime);
+	}
+
+	.ticker__track {
+		display: flex;
+		width: max-content;
+		will-change: transform;
+	}
+
+	.ticker__group {
+		display: flex;
+		flex: none;
+	}
+
+	.ticker__item {
+		display: inline-flex;
+		align-items: center;
+		gap: clamp(1rem, 2vw, 1.75rem);
+		padding-right: clamp(1rem, 2vw, 1.75rem);
+		font-family: var(--font-title);
+		font-size: clamp(1.1rem, 2.4vw, 2.1rem);
+		font-weight: 900;
+		line-height: 1;
+		letter-spacing: -0.01em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.ticker--outro .ticker__item {
+		font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+		font-family: var(--font-mono);
+		font-weight: 700;
+		letter-spacing: 0.14em;
+	}
+
+	.ticker__star {
+		width: 0.7em;
+		flex: none;
+		fill: currentColor;
+	}
+</style>
+
+<script>
+	import { gsap } from "gsap";
+	import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	document.querySelectorAll<HTMLElement>("[data-ticker-band]").forEach((band) => {
+		const track = band.querySelector<HTMLElement>("[data-ticker-track]");
+		if (!track || reduce || band.dataset.tickerReady) return;
+		band.dataset.tickerReady = "true";
+
+		const direction = Number(band.dataset.direction ?? 1);
+		// Each track holds two identical groups: moving by half loops seamlessly.
+		const loop = gsap.fromTo(track,
+			{ xPercent: direction > 0 ? 0 : -50 },
+			{ xPercent: direction > 0 ? -50 : 0, duration: 38, ease: "none", repeat: -1 },
+		);
+
+		// Scroll speed nudges the marquee, then it settles back.
+		let settle: gsap.core.Tween | undefined;
+		ScrollTrigger.create({
+			trigger: band,
+			start: "top bottom",
+			end: "bottom top",
+			onToggle: (self) => (self.isActive ? loop.play() : loop.pause()),
+			onUpdate: (self) => {
+				const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 350, 5);
+				loop.timeScale(boost);
+				settle?.kill();
+				settle = gsap.to(loop, { timeScale: 1, duration: 0.8, ease: "power2.out" });
+			},
+		});
+	});
+</script>

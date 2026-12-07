@@ -1,0 +1,498 @@
+---
+interface Props {
+	kind: "enterprise" | "glass" | "neo" | "editorial";
+}
+
+const { kind } = Astro.props;
+const bars = [38, 52, 46, 70, 61, 84, 76];
+---
+
+<div class:list={["mk", `mk--${kind}`]} aria-hidden="true">
+	{kind === "enterprise" && (
+		<>
+			<div class="mk-e__nav">
+				<span class="mk-e__logo"></span>
+				<i></i><i></i><i></i>
+				<span class="mk-e__btn"></span>
+			</div>
+			<div class="mk-e__grid">
+				<div class="mk-e__tile mk-e__hero">
+					<b>Grow with<br />confidence</b>
+					<span class="mk-line"></span>
+					<span class="mk-line mk-line--short"></span>
+					<span class="mk-e__cta"></span>
+				</div>
+				<div class="mk-e__tile mk-e__kpi">
+					<small>Revenue</small>
+					<b>+18%</b>
+					<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,26 16,20 30,22 46,12 62,15 78,6 100,4" /></svg>
+				</div>
+				<div class="mk-e__tile mk-e__chart">
+					{bars.map((height, index) => <i style={`--h:${height}%;--d:${index * 70}ms`}></i>)}
+				</div>
+				<div class="mk-e__tile mk-e__dark">
+					<small>Clients</small>
+					<b>2.4k</b>
+				</div>
+				<div class="mk-e__tile mk-e__ring">
+					<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" /><circle class="mk-e__ring-value" cx="20" cy="20" r="15" /></svg>
+				</div>
+			</div>
+		</>
+	)}
+
+	{kind === "glass" && (
+		<>
+			<span class="mk-g__blob mk-g__blob--a"></span>
+			<span class="mk-g__blob mk-g__blob--b"></span>
+			<span class="mk-g__blob mk-g__blob--c"></span>
+			<div class="mk-g__card mk-g__main">
+				<span class="mk-g__avatar"></span>
+				<b>Morning focus</b>
+				<span class="mk-line"></span>
+				<span class="mk-line mk-line--short"></span>
+				<span class="mk-g__toggle"><span></span></span>
+			</div>
+			<div class="mk-g__card mk-g__side">
+				<b>72°</b>
+				<small>Ambient</small>
+			</div>
+			<div class="mk-g__card mk-g__dock"><i></i><i></i><i></i><i></i></div>
+		</>
+	)}
+
+	{kind === "neo" && (
+		<>
+			<div class="mk-n__bar"><span>SYS://NODE_07</span><span class="mk-n__live">● LIVE</span></div>
+			<div class="mk-n__title">Neural<br /><em>grid</em></div>
+			<svg class="mk-n__wave" viewBox="0 0 200 40" preserveAspectRatio="none">
+				<polyline points="0,20 12,20 18,6 26,34 34,14 42,24 54,20 70,20 76,4 84,36 92,18 104,20 120,20 128,10 136,30 144,20 200,20" />
+			</svg>
+			<div class="mk-n__term">
+				<p>&gt; deploy --edge</p>
+				<p>&gt; status: ok<span>_</span></p>
+			</div>
+			<div class="mk-n__stats"><b>99.9</b><b>12ms</b><b>256</b></div>
+		</>
+	)}
+
+	{kind === "editorial" && (
+		<>
+			<div class="mk-ed__top"><span>N°04</span><span>The issue</span><span>2026</span></div>
+			<div class="mk-ed__head">Bold<br /><em>stories</em></div>
+			<div class="mk-ed__cols">
+				<div class="mk-ed__text">
+					<span class="mk-line"></span><span class="mk-line"></span><span class="mk-line mk-line--short"></span>
+					<span class="mk-line"></span><span class="mk-line mk-line--short"></span>
+				</div>
+				<div class="mk-ed__img"></div>
+			</div>
+			<span class="mk-ed__stamp">Read →</span>
+		</>
+	)}
+</div>
+
+<style>
+	.mk {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		container-type: inline-size;
+	}
+
+	.mk-line {
+		display: block;
+		height: 1.6cqw;
+		border-radius: 1cqw;
+		background: currentColor;
+		opacity: 0.25;
+	}
+
+	.mk-line--short { width: 60%; }
+
+	/* ---------- enterprise bento ---------- */
+	.mk--enterprise {
+		display: grid;
+		grid-template-rows: auto 1fr;
+		gap: 2.5cqw;
+		padding: 3cqw;
+		color: #0b1b3f;
+		background: #eef2fa;
+		font-family: var(--font-body);
+	}
+
+	.mk-e__nav {
+		display: flex;
+		align-items: center;
+		gap: 3cqw;
+	}
+
+	.mk-e__nav i {
+		width: 7cqw;
+		height: 1.4cqw;
+		border-radius: 1cqw;
+		background: #0b1b3f;
+		opacity: 0.2;
+	}
+
+	.mk-e__logo {
+		width: 5cqw;
+		height: 5cqw;
+		margin-right: auto;
+		border-radius: 1.4cqw;
+		background: linear-gradient(135deg, #2f6bff, #0b1b3f);
+	}
+
+	.mk-e__btn {
+		width: 12cqw;
+		height: 4.4cqw;
+		border-radius: 3cqw;
+		background: #2f6bff;
+	}
+
+	.mk-e__grid {
+		display: grid;
+		grid-template-columns: 1.5fr 1fr 1fr;
+		grid-template-rows: 1fr 1fr;
+		gap: 2cqw;
+	}
+
+	.mk-e__tile {
+		display: grid;
+		align-content: space-between;
+		padding: 2.6cqw;
+		border-radius: 2.4cqw;
+		background: #fff;
+		box-shadow: 0 1cqw 3cqw rgb(11 27 63 / 8%);
+	}
+
+	.mk-e__tile small {
+		font-size: 2.4cqw;
+		opacity: 0.6;
+	}
+
+	.mk-e__tile b {
+		font-size: 5cqw;
+		font-weight: 700;
+		line-height: 1;
+	}
+
+	.mk-e__hero {
+		grid-row: span 2;
+		gap: 2cqw;
+		align-content: start;
+		background: linear-gradient(160deg, #fff 40%, #dde7ff);
+	}
+
+	.mk-e__hero b { font-size: 6.4cqw; line-height: 1.05; }
+
+	.mk-e__cta {
+		width: 16cqw;
+		height: 5cqw;
+		margin-top: 2cqw;
+		border-radius: 3cqw;
+		background: #0b1b3f;
+	}
+
+	.mk-e__kpi svg {
+		width: 100%;
+		height: 6cqw;
+		fill: none;
+		stroke: #2f6bff;
+		stroke-width: 2.5;
+	}
+
+	.mk-e__chart {
+		display: flex;
+		align-items: flex-end;
+		gap: 1.2cqw;
+	}
+
+	.mk-e__chart i {
+		flex: 1;
+		height: var(--h);
+		border-radius: 0.8cqw 0.8cqw 0 0;
+		background: linear-gradient(to top, #2f6bff, #8fb0ff);
+		transform-origin: bottom;
+	}
+
+	.mk-e__dark {
+		color: #fff;
+		background: #0b1b3f;
+	}
+
+	.mk-e__ring {
+		place-items: center;
+	}
+
+	.mk-e__ring svg {
+		width: 70%;
+		fill: none;
+		stroke: #dde4f3;
+		stroke-width: 5;
+		transform: rotate(-90deg);
+	}
+
+	.mk-e__ring .mk-e__ring-value {
+		stroke: #2f6bff;
+		stroke-dasharray: 94.2;
+		stroke-dashoffset: 28;
+		stroke-linecap: round;
+	}
+
+	/* ---------- frosted glass ---------- */
+	.mk--glass {
+		color: #fff;
+		background: linear-gradient(135deg, #1b1f4b, #3a1d5c 60%, #0f2a5c);
+		font-family: var(--font-body);
+	}
+
+	.mk-g__blob {
+		position: absolute;
+		border-radius: 50%;
+		filter: blur(4cqw);
+	}
+
+	.mk-g__blob--a { top: -10%; left: 8%; width: 42cqw; height: 42cqw; background: #5b8cff; }
+	.mk-g__blob--b { right: -6%; bottom: -16%; width: 46cqw; height: 46cqw; background: #ff5cc8; }
+	.mk-g__blob--c { top: 30%; left: 46%; width: 24cqw; height: 24cqw; background: #8ef0ff; opacity: 0.7; }
+
+	.mk-g__card {
+		position: absolute;
+		border: 1px solid rgb(255 255 255 / 35%);
+		border-radius: 3cqw;
+		background: rgb(255 255 255 / 14%);
+		backdrop-filter: blur(2.4cqw);
+		box-shadow: 0 2cqw 6cqw rgb(10 10 40 / 30%), inset 0 1px 0 rgb(255 255 255 / 45%);
+	}
+
+	.mk-g__main {
+		top: 12%;
+		left: 8%;
+		display: grid;
+		width: 46%;
+		gap: 2cqw;
+		padding: 3.4cqw;
+	}
+
+	.mk-g__main b { font-size: 4.4cqw; font-weight: 600; }
+
+	.mk-g__avatar {
+		width: 8cqw;
+		height: 8cqw;
+		border-radius: 50%;
+		background: linear-gradient(135deg, #ffd1f0, #9fc2ff);
+	}
+
+	.mk-g__toggle {
+		width: 11cqw;
+		height: 5.6cqw;
+		margin-top: 1cqw;
+		padding: 0.7cqw;
+		border-radius: 4cqw;
+		background: rgb(255 255 255 / 30%);
+	}
+
+	.mk-g__toggle span {
+		display: block;
+		width: 4.2cqw;
+		height: 4.2cqw;
+		margin-left: auto;
+		border-radius: 50%;
+		background: #fff;
+	}
+
+	.mk-g__side {
+		top: 18%;
+		right: 9%;
+		display: grid;
+		width: 28%;
+		padding: 3cqw;
+		text-align: center;
+	}
+
+	.mk-g__side b { font-size: 9cqw; font-weight: 300; line-height: 1; }
+	.mk-g__side small { font-size: 2.4cqw; opacity: 0.8; }
+
+	.mk-g__dock {
+		bottom: 9%;
+		left: 50%;
+		display: flex;
+		gap: 2.4cqw;
+		padding: 2cqw 3cqw;
+		transform: translateX(-50%);
+	}
+
+	.mk-g__dock i {
+		width: 6.4cqw;
+		height: 6.4cqw;
+		border-radius: 1.8cqw;
+		background: rgb(255 255 255 / 40%);
+	}
+
+	/* ---------- neofuturistic dark ---------- */
+	.mk--neo {
+		display: grid;
+		grid-template-columns: 1.1fr 1fr;
+		grid-template-rows: auto 1fr auto;
+		gap: 2cqw 3cqw;
+		padding: 3cqw;
+		color: #e2e2e4;
+		background:
+			linear-gradient(rgb(193 250 11 / 8%) 1px, transparent 1px) 0 0 / 5cqw 5cqw,
+			linear-gradient(90deg, rgb(193 250 11 / 8%) 1px, transparent 1px) 0 0 / 5cqw 5cqw,
+			#05060c;
+		font-family: var(--font-mono);
+	}
+
+	.mk-n__bar {
+		display: flex;
+		grid-column: 1 / -1;
+		justify-content: space-between;
+		padding-bottom: 1.4cqw;
+		border-bottom: 1px solid rgb(193 250 11 / 35%);
+		font-size: 2.2cqw;
+		letter-spacing: 0.1em;
+	}
+
+	.mk-n__live { color: #ff3dbb; }
+
+	.mk-n__title {
+		align-self: center;
+		font-family: var(--font-title);
+		font-size: 8.5cqw;
+		font-weight: 900;
+		line-height: 0.88;
+		text-transform: uppercase;
+	}
+
+	.mk-n__title em {
+		color: #c1fa0b;
+		font-style: normal;
+		text-shadow: 0 0 3cqw rgb(193 250 11 / 50%);
+	}
+
+	.mk-n__wave {
+		align-self: center;
+		width: 100%;
+		height: 16cqw;
+		fill: none;
+		stroke: #c1fa0b;
+		stroke-width: 1.5;
+		stroke-dasharray: 420;
+		filter: drop-shadow(0 0 1cqw rgb(193 250 11 / 70%));
+	}
+
+	.mk-n__term {
+		padding: 2cqw;
+		border: 1px solid rgb(0 139 255 / 55%);
+		background: rgb(0 139 255 / 8%);
+		font-size: 2.4cqw;
+	}
+
+	.mk-n__term p { margin: 0 0 0.8cqw; }
+	.mk-n__term span { color: #c1fa0b; animation: hud-blink 1s steps(2, jump-none) infinite; }
+
+	.mk-n__stats {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.4cqw;
+	}
+
+	.mk-n__stats b {
+		display: grid;
+		place-items: center;
+		border: 1px solid rgb(226 226 228 / 25%);
+		font-size: 3.4cqw;
+		color: #c1fa0b;
+	}
+
+	/* ---------- editorial ---------- */
+	.mk--editorial {
+		display: grid;
+		grid-template-rows: auto auto 1fr;
+		gap: 2cqw;
+		padding: 3.4cqw;
+		color: #111;
+		background: #f2ede4;
+		font-family: Georgia, "Times New Roman", serif;
+	}
+
+	.mk-ed__top {
+		display: flex;
+		justify-content: space-between;
+		padding-bottom: 1.4cqw;
+		border-bottom: 2px solid #111;
+		font-family: var(--font-mono);
+		font-size: 2.2cqw;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.mk-ed__head {
+		font-size: 15cqw;
+		font-weight: 700;
+		line-height: 0.82;
+		letter-spacing: -0.04em;
+		text-transform: uppercase;
+	}
+
+	.mk-ed__head em {
+		color: #ff4d2e;
+		font-weight: 400;
+	}
+
+	.mk-ed__cols {
+		display: grid;
+		grid-template-columns: 1fr 1.2fr;
+		gap: 3cqw;
+		align-items: start;
+	}
+
+	.mk-ed__text {
+		display: grid;
+		gap: 1.6cqw;
+		padding-top: 1cqw;
+	}
+
+	.mk-ed__img {
+		height: 100%;
+		min-height: 12cqw;
+		background:
+			radial-gradient(circle at 30% 40%, #ff4d2e 0 18%, transparent 19%),
+			repeating-linear-gradient(45deg, #111 0 1px, transparent 1px 1.4cqw),
+			#c9c2b4;
+	}
+
+	.mk-ed__stamp {
+		position: absolute;
+		right: 4cqw;
+		bottom: 4cqw;
+		padding: 1.2cqw 2.4cqw;
+		border-radius: 4cqw;
+		color: #f2ede4;
+		background: #111;
+		font-family: var(--font-mono);
+		font-size: 2.4cqw;
+	}
+
+	/* ---------- motion when the direction is open ---------- */
+	:global([data-open="true"]) .mk-e__chart i { animation: mk-grow 900ms var(--hud-ease) var(--d) both; }
+	:global([data-open="true"]) .mk-g__blob--a { animation: mk-drift 9s ease-in-out infinite alternate; }
+	:global([data-open="true"]) .mk-g__blob--b { animation: mk-drift 11s ease-in-out infinite alternate-reverse; }
+	:global([data-open="true"]) .mk-n__wave { animation: mk-trace 2.4s linear infinite; }
+	:global([data-open="true"]) .mk-ed__head { animation: mk-rise 700ms var(--hud-ease) both; }
+
+	@keyframes mk-grow { from { transform: scaleY(0); } }
+	@keyframes mk-drift { to { transform: translate(8cqw, 6cqw) scale(1.15); } }
+	@keyframes mk-trace { from { stroke-dashoffset: 420; } to { stroke-dashoffset: -420; } }
+	@keyframes mk-rise { from { opacity: 0; transform: translateY(4cqw); } }
+
+	@media (prefers-reduced-motion: reduce) {
+		.mk *,
+		:global([data-open="true"]) .mk * {
+			animation: none !important;
+		}
+	}
+</style>

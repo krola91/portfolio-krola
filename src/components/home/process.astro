@@ -43,71 +43,331 @@ const steps = [
 ];
 ---
 
-<section id="process" class="process-section bg-dark px-5 py-[clamp(2.25rem,4vw,4rem)] sm:px-8 lg:px-12" aria-labelledby="process-title">
-	<div class="mx-auto w-full max-w-[1600px]">
-		<h2 id="process-title" class="flex items-baseline gap-4 font-title text-[clamp(1.25rem,2vw,1.75rem)] font-normal uppercase tracking-[0.08em]">
-			<span class="text-signal-blue">/01</span>
-			<span class="text-grey">The Process</span>
-		</h2>
+<section id="process" class="process-section" aria-labelledby="process-title">
+	<div class="process-shell">
+		<header class="hud-head" data-hud-head>
+			<span class="hud-head__index" aria-hidden="true">01</span>
+			<div>
+				<p class="hud-head__kicker hud-label">/01 — Build pipeline</p>
+				<h2 id="process-title" class="hud-head__title">The <em>Process</em></h2>
+			</div>
+			<p class="hud-head__tag hud-label"><span class="hud-dot" aria-hidden="true"></span> 05 phases</p>
+			<span class="hud-head__rule" aria-hidden="true"></span>
+		</header>
 
-		<div class="process-grid mt-[clamp(2.5rem,5vw,5rem)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+		<ol class="pipeline" data-pipeline>
 			{steps.map((step, index) => (
-				<article class="process-step py-7 sm:px-6 lg:px-[clamp(1rem,1.6vw,1.75rem)] lg:py-3">
-					<div class="flex items-start gap-4">
-						<img
-							alt={step.alt}
-							class="size-14 shrink-0 object-contain opacity-90"
-							decoding="async"
-							height="256"
-							loading="lazy"
-							src={step.icon}
-							width="256"
-						/>
+				<li class="pipe-step" data-step>
+					<span class="pipe-node" aria-hidden="true">
+						<span>{String(index + 1).padStart(2, "0")}</span>
+					</span>
 
-						<div class="min-w-0 font-accent font-normal">
-							<p class="text-[0.68rem] uppercase leading-tight tracking-[0.12em] text-grey/65">
-								{String(index + 1).padStart(2, "0")} / {step.phase}
-							</p>
-							<h3 class="mt-2 text-[clamp(1rem,1.25vw,1.2rem)] font-normal uppercase leading-[1.1] tracking-[0.05em] text-electric-lime">
-								{step.title}
-							</h3>
+					<article class="pipe-card hud-frame">
+						<div class="pipe-card__top">
+							<span class="pipe-card__num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+							<img
+								alt={step.alt}
+								class="pipe-card__icon"
+								decoding="async"
+								height="256"
+								loading="lazy"
+								src={step.icon}
+								width="256"
+							/>
 						</div>
-					</div>
-
-					<p class="mt-6 max-w-[28rem] font-accent text-[0.98rem] font-normal leading-relaxed text-grey/80">
-						{step.description}
-					</p>
-				</article>
+						<p class="pipe-card__phase hud-label">
+							<span class="sr-only">Step {index + 1}: </span>{step.phase}
+						</p>
+						<h3 class="pipe-card__title">{step.title}</h3>
+						<p class="pipe-card__text">{step.description}</p>
+						<span class="pipe-card__bar" aria-hidden="true"><span></span></span>
+					</article>
+				</li>
 			))}
-		</div>
+		</ol>
 	</div>
 </section>
 
+<script>
+	import { gsap } from "gsap";
+	import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	const section = document.querySelector<HTMLElement>("#process");
+	const pipeline = section?.querySelector<HTMLElement>("[data-pipeline]");
+
+	if (section && pipeline) {
+		const media = gsap.matchMedia();
+		const steps = [...pipeline.querySelectorAll<HTMLElement>("[data-step]")];
+
+		media.add("(prefers-reduced-motion: no-preference)", () => {
+			// Progress rail fills as the pipeline crosses the viewport; nodes light up in turn.
+			ScrollTrigger.create({
+				trigger: pipeline,
+				start: "top 70%",
+				// Finish exactly when Work starts to slide in (Work carries a hold margin on top).
+				endTrigger: "#work",
+				end: "top bottom",
+				scrub: 0.4,
+				invalidateOnRefresh: true,
+				onUpdate: (self) => {
+					pipeline.style.setProperty("--progress", self.progress.toFixed(3));
+					// Steps light at 2, 23, 45, 66 and 88 % so the last one is on before the hand-off.
+					steps.forEach((step, index) => step.classList.toggle("is-lit", self.progress >= 0.02 + index * 0.215));
+				},
+			});
+
+			const cards = steps.map((step) => step.querySelector(".pipe-card"));
+			gsap.from(cards, {
+				clipPath: "inset(0 0 100% 0)",
+				y: 40,
+				duration: 0.9,
+				ease: "power3.out",
+				stagger: 0.12,
+				clearProps: "clipPath,transform",
+				scrollTrigger: { trigger: pipeline, start: "top 82%", once: true },
+			});
+
+			return () => {
+				pipeline.style.removeProperty("--progress");
+				steps.forEach((step) => step.classList.remove("is-lit"));
+			};
+		}, section);
+
+		media.add("(prefers-reduced-motion: reduce)", () => {
+			pipeline.style.setProperty("--progress", "1");
+			steps.forEach((step) => step.classList.add("is-lit"));
+		});
+
+		window.addEventListener("pagehide", () => media.revert(), { once: true });
+	}
+</script>
+
 <style>
 	.process-section {
-		border-top: 0.2px solid var(--color-grey);
-		border-bottom: 0.2px solid var(--color-grey);
-		background-color: var(--color-section-surface);
+		position: relative;
+		overflow: clip;
+		padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 4vw, 4rem) clamp(3rem, 6vw, 5rem);
+		background:
+			radial-gradient(ellipse 50% 60% at 0% 0%, rgb(25 64 247 / 22%), transparent 70%),
+			linear-gradient(var(--hud-grid) 1px, transparent 1px) 0 0 / 56px 56px,
+			linear-gradient(90deg, var(--hud-grid) 1px, transparent 1px) 0 0 / 56px 56px,
+			#05060c;
+		border-top: 1px solid var(--hud-line);
 	}
 
-	.process-step + .process-step {
-		border-top: 0.5px solid rgb(210 239 40 / 18%);
-	}
-
-	@media (min-width: 640px) and (max-width: 1023px) {
-		.process-step:nth-child(even) {
-			border-left: 0.5px solid rgb(210 239 40 / 18%);
-		}
-
-		.process-step:nth-child(2) {
-			border-top: 0;
-		}
+	.process-shell {
+		width: min(100%, 1600px);
+		margin-inline: auto;
 	}
 
 	@media (min-width: 1024px) {
-		.process-step + .process-step {
-			border-top: 0;
-			border-left: 0.5px solid rgb(210 239 40 / 18%);
+		.process-shell {
+			padding-right: clamp(1rem, 3vw, 3rem);
+		}
+	}
+
+	/* ---------- pipeline rail ---------- */
+	.pipeline {
+		--progress: 0;
+		--node: 2.75rem;
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: clamp(0.75rem, 1.2vw, 1.25rem);
+		margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.pipeline::before,
+	.pipeline::after {
+		position: absolute;
+		top: calc(var(--node) / 2);
+		right: 0;
+		left: 0;
+		height: 2px;
+		content: "";
+	}
+
+	.pipeline::before {
+		background: repeating-linear-gradient(90deg, var(--hud-line-strong) 0 6px, transparent 6px 12px);
+	}
+
+	.pipeline::after {
+		background: var(--color-electric-lime);
+		box-shadow: 0 0 14px rgb(193 250 11 / 70%);
+		transform: scaleX(var(--progress));
+		transform-origin: left;
+	}
+
+	.pipe-step {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		min-width: 0;
+		align-content: start;
+		gap: 1.5rem;
+	}
+
+	.pipe-node {
+		display: grid;
+		width: var(--node);
+		height: var(--node);
+		place-items: center;
+		border: 1px solid var(--hud-line-strong);
+		background: #05060c;
+		color: var(--color-grey);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		font-weight: 700;
+		clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+		transition: background-color 300ms ease, color 300ms ease;
+	}
+
+	.pipe-step.is-lit .pipe-node {
+		color: #000;
+		background: var(--color-electric-lime);
+	}
+
+	/* ---------- card ---------- */
+	.pipe-card {
+		--frame-border: var(--hud-line-strong);
+		--frame-surface: rgb(7 9 20 / 92%);
+		display: flex;
+		height: 100%;
+		flex-direction: column;
+		gap: 0.75rem;
+		padding: clamp(1.1rem, 1.6vw, 1.6rem);
+		transition: --frame-border 300ms ease, transform 300ms var(--hud-ease);
+	}
+
+	.pipe-step.is-lit .pipe-card {
+		--frame-border: rgb(193 250 11 / 65%);
+	}
+
+	.pipe-card:hover {
+		transform: translateY(-4px);
+	}
+
+	.pipe-card__top {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.pipe-card__num {
+		font-family: var(--font-title);
+		font-size: clamp(2.6rem, 4vw, 4rem);
+		font-weight: 900;
+		line-height: 0.8;
+		letter-spacing: -0.06em;
+		color: transparent;
+		-webkit-text-stroke: 1px rgb(226 226 228 / 45%);
+		transition: color 400ms ease, -webkit-text-stroke-color 400ms ease;
+	}
+
+	.pipe-step.is-lit .pipe-card__num {
+		color: var(--color-electric-lime);
+		-webkit-text-stroke-color: var(--color-electric-lime);
+	}
+
+	.pipe-card__icon {
+		width: 3rem;
+		height: 3rem;
+		object-fit: contain;
+		opacity: 0.85;
+		filter: drop-shadow(0 0 10px rgb(25 64 247 / 50%));
+	}
+
+	.pipe-card__phase {
+		margin: 0;
+		color: var(--color-signal-blue);
+		font-size: 0.72rem;
+	}
+
+	.pipe-card__title {
+		margin: 0;
+		color: #fff;
+		font-family: var(--font-title);
+		font-size: clamp(1rem, 1.25vw, 1.2rem);
+		font-weight: 800;
+		line-height: 1.15;
+		letter-spacing: 0.01em;
+		text-transform: uppercase;
+	}
+
+	.pipe-card__text {
+		margin: 0;
+		color: rgb(226 226 228 / 72%);
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+
+	.pipe-card__bar {
+		display: block;
+		height: 4px;
+		margin-top: auto;
+		background: repeating-linear-gradient(90deg, var(--hud-line-strong) 0 3px, transparent 3px 6px);
+	}
+
+	.pipe-card__bar span {
+		display: block;
+		height: 100%;
+		background: var(--color-electric-lime);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 700ms var(--hud-ease) 150ms;
+	}
+
+	.pipe-step.is-lit .pipe-card__bar span {
+		transform: scaleX(1);
+	}
+
+	/* ---------- responsive ---------- */
+	@media (max-width: 1023px) {
+		.pipeline {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.25rem;
+			padding-left: calc(var(--node) + 1rem);
+		}
+
+		.pipeline::before,
+		.pipeline::after {
+			top: 0;
+			bottom: 0;
+			left: calc(var(--node) / 2 - 1px);
+			width: 2px;
+			height: auto;
+		}
+
+		.pipeline::before {
+			background: repeating-linear-gradient(to bottom, var(--hud-line-strong) 0 6px, transparent 6px 12px);
+		}
+
+		.pipeline::after {
+			transform: scaleY(var(--progress));
+			transform-origin: top;
+		}
+
+		.pipe-node {
+			position: absolute;
+			top: 1rem;
+			left: calc(-1 * (var(--node) + 1rem));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pipe-card,
+		.pipe-card__bar span {
+			transition: none;
+		}
+
+		.pipe-card:hover {
+			transform: none;
 		}
 	}
 </style>
