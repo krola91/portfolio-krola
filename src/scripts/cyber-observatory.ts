@@ -300,7 +300,10 @@ if (root && dataset) {
 			select.dataset.empty = String(pool.length === 0);
 		}
 	};
-	const setMetric = (name: string, value: number) => { const target = query<HTMLElement>(`[data-metric="${name}"]`); if (target) target.textContent = value.toLocaleString("en"); };
+	const setMetric = (name: string, value: number, base: number) => {
+		const target = query<HTMLElement>(`[data-metric="${name}"]`); if (target) target.textContent = value.toLocaleString("en");
+		query<HTMLElement>(`[data-share-for="${name}"]`)?.style.setProperty("--share", `${base ? ((value / base) * 100).toFixed(1) : 0}%`);
+	};
 
 	const renderRanking = (selector: string, items: Array<{ label: string; count: number }>, mode: "list" | "bars") => {
 		const target = query<HTMLElement>(selector);
@@ -382,12 +385,12 @@ if (root && dataset) {
 		const visible = filterVulnerabilities(records, filters, datasetNow);
 		lastVisible = visible;
 		syncFacetOptions(filters);
-		setMetric("visible", visible.length);
-		setMetric("added30", visible.filter((item) => datasetNow.getTime() - Date.parse(`${item.dateAdded}T00:00:00Z`) <= 30 * 86_400_000).length);
-		setMetric("ransomware", visible.filter((item) => item.knownRansomwareUse === "known").length);
+		setMetric("visible", visible.length, records.length);
+		setMetric("added30", visible.filter((item) => datasetNow.getTime() - Date.parse(`${item.dateAdded}T00:00:00Z`) <= 30 * 86_400_000).length, visible.length);
+		setMetric("ransomware", visible.filter((item) => item.knownRansomwareUse === "known").length, visible.length);
 		const today = Date.UTC(datasetNow.getUTCFullYear(), datasetNow.getUTCMonth(), datasetNow.getUTCDate());
-		setMetric("dueSoon", visible.filter((item) => { const due = item.remediationDueDate ? Date.parse(`${item.remediationDueDate}T00:00:00Z`) : NaN; return due >= today && due <= today + 30 * 86_400_000; }).length);
-		setMetric("overdue", visible.filter((item) => { const due = item.remediationDueDate ? Date.parse(`${item.remediationDueDate}T00:00:00Z`) : NaN; return due < today; }).length);
+		setMetric("dueSoon", visible.filter((item) => { const due = item.remediationDueDate ? Date.parse(`${item.remediationDueDate}T00:00:00Z`) : NaN; return due >= today && due <= today + 30 * 86_400_000; }).length, visible.length);
+		setMetric("overdue", visible.filter((item) => { const due = item.remediationDueDate ? Date.parse(`${item.remediationDueDate}T00:00:00Z`) : NaN; return due < today; }).length, visible.length);
 		const summary = query<HTMLElement>("[data-result-summary]"); if (summary) summary.textContent = `${visible.length.toLocaleString("en")} of ${records.length.toLocaleString("en")} records visible`;
 		const empty = query<HTMLElement>("[data-empty-state]"); if (empty) empty.hidden = visible.length > 0;
 		renderRows(visible); renderRanking("[data-vendor-ranking]", rankByLabel(visible, "vendor", 5), "list"); renderRanking("[data-product-ranking]", rankByLabel(visible, "product", 5), "list"); renderRanking("[data-category-bars]", rankCwes(visible, 6), "bars"); renderRanking("[data-year-bars]", groupByYear(visible).map(({ period, count }) => ({ label: period, count })), "bars"); renderFeed(visible); renderRatio(visible); renderTimeline(visible);

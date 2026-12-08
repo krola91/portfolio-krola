@@ -98,14 +98,6 @@ export type VulnerabilityFilters = {
 	sort: "date-desc" | "vendor-asc" | "product-asc" | "cve-asc" | "due-asc";
 };
 
-export type LandscapeSignal = {
-	id: string;
-	period: string;
-	count: number;
-	ransomwareKnown: number;
-	dominantVendors: string[];
-};
-
 export type ObservatoryModuleKey = "actors" | "vulnerabilities" | "geopolitics" | "malware";
 export type ObservatoryModule = {
 	key?: ObservatoryModuleKey;

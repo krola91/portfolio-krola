@@ -107,7 +107,7 @@ Cada sección debe tener un `id`, un `aria-labelledby` y un `h2` claro. Los tít
 - Un solo panel `35 / 65` en desktop: copia del proyecto a la izquierda y dashboard a la derecha; se apila en móvil.
 - Copia: meta `EXP_01 / AI FORENSICS`, eyebrow de prototipo, título Orbitron fragmentado con `BANK TRANSFER` lime, descripción y tres capacidades numeradas.
 - La acción `TRY NOW` usa Retro Terminal Chassis y conserva su enlace al Observatory y build id técnico a la derecha.
-- Visual: cabecera de dashboard, imagen `example-dashboard.jpg` dentro de un marco técnico, scanlines de baja opacidad, telemetría inferior y glitch de una sola ejecución al hover.
+- Visual: cabecera de dashboard, imagen `cyber-intelligence-observatory.webp` dentro de un marco técnico, scanlines de baja opacidad, telemetría inferior y glitch de una sola ejecución al hover.
 - Las esquinas técnicas delimitan el panel y el marco de dashboard. Una única retícula de fondo puede vivir dentro del panel, no en toda la sección.
 
 ## Botones Home: Retro Terminal Chassis
@@ -130,7 +130,7 @@ Cada sección debe tener un `id`, un `aria-labelledby` y un `h2` claro. Los tít
 
 ## Crawler decorativo
 
-- `escorp.png` se muestra como un layer fijo no interactivo y sigue al puntero con distancia y easing, sin movimientos autónomos bruscos.
+- `escorp.webp` (256 px) se muestra como un layer fijo no interactivo y sigue al puntero con distancia y easing, sin movimientos autónomos bruscos.
 - Debe ignorar input táctil, permanecer por detrás del navbar y no impedir clicks.
 - Con movimiento reducido se fija como adorno estático en una esquina.
 - Mantenerlo pequeño y con una sombra azul muy sutil; no duplicarlo ni convertirlo en un CTA.

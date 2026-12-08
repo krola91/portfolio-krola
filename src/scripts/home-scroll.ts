@@ -38,13 +38,19 @@ const navLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav-lin
 const railPct = document.querySelector<HTMLElement>("[data-rail-pct]");
 const railFill = document.querySelector<HTMLElement>("[data-rail-fill]");
 let activeId = "";
+// Section offsets only change when ScrollTrigger refreshes; measuring them on every scroll forced layout each frame.
+let stopTops: number[] = [];
+const measureStops = () => {
+	stopTops = stops.map(documentTop);
+};
 
 const updateProgress = (progress: number) => {
 	if (railPct) railPct.textContent = String(Math.round(progress * 100)).padStart(3, "0");
 	railFill?.style.setProperty("--rail-progress", progress.toFixed(3));
 
+	if (stopTops.length !== stops.length) measureStops();
 	const probe = window.scrollY + window.innerHeight * 0.45;
-	const current = stops.reduce((found, stop) => (documentTop(stop) <= probe ? stop : found), stops[0]);
+	const current = stops.reduce((found, stop, index) => (stopTops[index] <= probe ? stop : found), stops[0]);
 	if (!current || current.id === activeId) return;
 	activeId = current.id;
 	navLinks.forEach((link) => {
@@ -129,11 +135,15 @@ if (main && panels.length === 3) {
 			};
 		}, main);
 
-		ScrollTrigger.create({
+		const progressTrigger = ScrollTrigger.create({
 			start: 0,
 			end: "max",
 			onUpdate: (self) => updateProgress(self.progress),
-			onRefresh: (self) => updateProgress(self.progress),
+		});
+		// Fires after every trigger (pins included) has been recalculated.
+		ScrollTrigger.addEventListener("refresh", () => {
+			measureStops();
+			updateProgress(progressTrigger.progress);
 		});
 
 		ScrollTrigger.refresh();

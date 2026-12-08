@@ -1,6 +1,5 @@
 import type {
 	KevBaseMetrics,
-	LandscapeSignal,
 	ObservatoryVulnerability,
 } from "../../types/cyber.ts";
 
@@ -101,27 +100,4 @@ export function calculateBaseMetrics(
 		dueSoon30d,
 		overdue,
 	};
-}
-
-export function buildLandscapeSignals(
-	records: readonly ObservatoryVulnerability[],
-	limit = 18,
-): LandscapeSignal[] {
-	const periods = new Map<string, ObservatoryVulnerability[]>();
-	for (const record of records) {
-		const period = record.dateAdded.slice(0, 7);
-		const group = periods.get(period) ?? [];
-		group.push(record);
-		periods.set(period, group);
-	}
-	return [...periods.entries()]
-		.sort(([a], [b]) => a.localeCompare(b))
-		.slice(-limit)
-		.map(([period, group]) => ({
-			id: `signal-${period}`,
-			period,
-			count: group.length,
-			ransomwareKnown: group.filter((item) => item.knownRansomwareUse === "known").length,
-			dominantVendors: rankByLabel(group, "vendor", 3).map((item) => item.label),
-		}));
 }

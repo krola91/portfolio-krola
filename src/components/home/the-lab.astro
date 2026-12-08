@@ -421,11 +421,16 @@ const scope = [
 		object-fit: cover;
 	}
 
+	/* Same travel as the old background-position sweep, moved on the compositor. */
 	.monitor__sweep {
 		position: absolute;
-		inset: 0;
-		background: linear-gradient(90deg, transparent 0%, rgb(193 250 11 / 0%) 70%, rgb(193 250 11 / 28%) 98%, var(--color-electric-lime) 100%) -100% 0 / 45% 100% no-repeat;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: 45%;
+		background: linear-gradient(90deg, transparent 0%, rgb(193 250 11 / 0%) 70%, rgb(193 250 11 / 28%) 98%, var(--color-electric-lime) 100%);
 		mix-blend-mode: screen;
+		transform: translateX(-122.2%);
 		animation: monitor-sweep 5.5s cubic-bezier(0.6, 0, 0.3, 1) infinite;
 	}
 
@@ -468,8 +473,8 @@ const scope = [
 	}
 
 	@keyframes monitor-sweep {
-		0% { background-position: -100% 0; }
-		55%, 100% { background-position: 260% 0; }
+		0% { transform: translateX(-122.2%); }
+		55%, 100% { transform: translateX(317.8%); }
 	}
 
 	/* ---------- modules ---------- */

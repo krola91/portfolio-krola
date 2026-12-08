@@ -100,21 +100,21 @@ const readouts = [
 			<div class="core" data-core>
 				<div class="core__layer core__disc" data-depth="-14" data-core-part></div>
 
-				<svg class="core__layer core__rings" data-depth="16" data-core-part viewBox="0 0 600 600" aria-hidden="true">
-					<g class="ring-spin ring-spin--slow">
+				<div class="core__layer core__rings" data-depth="16" data-core-part aria-hidden="true">
+					<svg class="ring-layer ring-spin ring-spin--slow" viewBox="0 0 600 600">
 						{ticks.map((tick) => (
 							<line class:list={["ring-tick", tick.major && "ring-tick--major"]} x1={tick.x1} y1={tick.y1} x2={tick.x2} y2={tick.y2} />
 						))}
-					</g>
-					<circle class="ring-dash" cx="300" cy="300" r="258" />
-					<g class="ring-spin ring-spin--rev">
+					</svg>
+					<svg class="ring-layer" viewBox="0 0 600 600"><circle class="ring-dash" cx="300" cy="300" r="258" /></svg>
+					<svg class="ring-layer ring-spin ring-spin--rev" viewBox="0 0 600 600">
 						{limeArcs.map((d) => <path class="ring-arc ring-arc--lime" d={d} />)}
-					</g>
-					<g class="ring-spin ring-spin--mid">
+					</svg>
+					<svg class="ring-layer ring-spin ring-spin--mid" viewBox="0 0 600 600">
 						{blueArcs.map((d) => <path class="ring-arc ring-arc--blue" d={d} />)}
-					</g>
-					<path class="ring-cross" d="M300 0v70M300 530v70M0 300h70M530 300h70" />
-				</svg>
+					</svg>
+					<svg class="ring-layer" viewBox="0 0 600 600"><path class="ring-cross" d="M300 0v70M300 530v70M0 300h70M530 300h70" /></svg>
+				</div>
 
 				<figure class="core__layer skull-stage" data-depth="28" data-core-part>
 					<div class="skull-float">
@@ -123,13 +123,13 @@ const readouts = [
 							class="skull-image skull-color"
 							draggable="false"
 							fetchpriority="high"
-							height="2048"
+							height="1200"
 							src="/sources/calavera.webp"
-							width="2048"
+							width="1200"
 						/>
-						<img alt="" aria-hidden="true" class="skull-image skull-wireframe" draggable="false" height="2048" src="/sources/calavera_wireframe.webp" width="2048" />
-						<img alt="" aria-hidden="true" class="skull-image skull-glitch skull-glitch-a" draggable="false" height="2048" src="/sources/calavera.webp" width="2048" />
-						<img alt="" aria-hidden="true" class="skull-image skull-glitch skull-glitch-b" draggable="false" height="2048" src="/sources/calavera.webp" width="2048" />
+						<img alt="" aria-hidden="true" class="skull-image skull-wireframe" decoding="async" draggable="false" fetchpriority="low" height="1200" src="/sources/calavera_wireframe.webp" width="1200" />
+						<img alt="" aria-hidden="true" class="skull-image skull-glitch skull-glitch-a" decoding="async" draggable="false" height="1200" src="/sources/calavera.webp" width="1200" />
+						<img alt="" aria-hidden="true" class="skull-image skull-glitch skull-glitch-b" decoding="async" draggable="false" height="1200" src="/sources/calavera.webp" width="1200" />
 					</div>
 				</figure>
 
@@ -197,6 +197,7 @@ const readouts = [
 	const clock = hero?.querySelector<HTMLTimeElement>("[data-clock]");
 	if (clock) {
 		const tick = () => {
+			if (document.hidden) return;
 			const now = new Date();
 			clock.textContent = now.toLocaleTimeString("en-GB", { hour12: false });
 			clock.dateTime = now.toISOString();
@@ -364,7 +365,7 @@ const readouts = [
 			linear-gradient(var(--hud-blue-line) 1px, transparent 1px),
 			linear-gradient(90deg, var(--hud-blue-line) 1px, transparent 1px);
 		background-size: 72px 72px;
-		transform: rotateX(70deg);
+		transform: rotateX(70deg) translateY(-72px);
 		transform-origin: 50% 0;
 		animation: floor-run 2.6s linear infinite;
 	}
@@ -374,7 +375,7 @@ const readouts = [
 	}
 
 	@keyframes floor-run {
-		to { background-position: 0 72px; }
+		to { transform: rotateX(70deg) translateY(0); }
 	}
 
 	/* ---------- layout ---------- */
@@ -599,6 +600,11 @@ const readouts = [
 
 	.core__rings {
 		inset: 0;
+	}
+
+	.ring-layer {
+		position: absolute;
+		inset: 0;
 		width: 100%;
 		height: 100%;
 		overflow: visible;
@@ -641,8 +647,6 @@ const readouts = [
 	}
 
 	.ring-spin {
-		transform-box: view-box;
-		transform-origin: 50% 50%;
 		animation: ring-rotate 60s linear infinite;
 	}
 
@@ -728,27 +732,39 @@ const readouts = [
 
 	.core__scan {
 		position: absolute;
-		top: 12%;
+		top: 14%;
 		right: 10%;
 		left: 10%;
-		height: 2px;
-		background: linear-gradient(90deg, transparent, var(--color-electric-lime), transparent);
-		box-shadow: 0 0 16px 2px rgb(193 250 11 / 55%);
+		height: 70%;
 		opacity: 0.8;
 		pointer-events: none;
 		animation: core-scan 5s ease-in-out infinite;
 	}
 
+	.core__scan::before,
 	.core__scan::after {
 		position: absolute;
-		inset: -60px 0 2px;
-		background: linear-gradient(to top, rgb(193 250 11 / 14%), transparent);
+		right: 0;
+		left: 0;
 		content: "";
 	}
 
+	.core__scan::before {
+		top: 0;
+		height: 2px;
+		background: linear-gradient(90deg, transparent, var(--color-electric-lime), transparent);
+		box-shadow: 0 0 16px 2px rgb(193 250 11 / 55%);
+	}
+
+	.core__scan::after {
+		top: -60px;
+		height: 60px;
+		background: linear-gradient(to top, rgb(193 250 11 / 14%), transparent);
+	}
+
 	@keyframes core-scan {
-		0%, 100% { top: 14%; }
-		50% { top: 84%; }
+		0%, 100% { transform: translateY(0); }
+		50% { transform: translateY(100%); }
 	}
 
 	.callout {

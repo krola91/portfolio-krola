@@ -1,6 +1,5 @@
 @import "@fontsource-variable/orbitron/wght.css";
 @import "@fontsource-variable/lexend/wght.css";
-@import "@fontsource-variable/josefin-sans/wght.css";
 @import "tailwindcss";
 
 @theme {
@@ -126,30 +125,6 @@
 .terminal-button.terminal-button:active { transform: translate(2px, 2px); }
 .terminal-button.terminal-button:focus-visible { outline: 2px solid #fff; outline-offset: 14px; }
 .terminal-button.terminal-button:disabled { cursor: not-allowed; opacity: 0.5; }
-
-.terminal-button--selector.terminal-button--selector {
-  display: flex;
-  width: calc(100% - 10px);
-  height: calc(100% - 10px);
-}
-.terminal-button--selector .terminal-button__face {
-  display: grid;
-  height: 100%;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.5rem 0.75rem;
-  padding: 0.65rem 0.8rem;
-  text-align: left;
-}
-.terminal-button.terminal-button--selector .compact-register,
-.terminal-button.terminal-button--selector .compact-title,
-.terminal-button.terminal-button--selector .compact-action,
-.terminal-button.terminal-button--selector .compact-index {
-  color: #000;
-  font-family: inherit;
-}
-.terminal-button.terminal-button--selector .compact-title { font-size: clamp(0.8rem, 1vw, 1rem); }
-.terminal-button--selector .status-dot { background: #000; box-shadow: none; }
-.terminal-button--selector:hover .compact-action { color: #000; }
 
 @media (prefers-reduced-motion: reduce) {
   .terminal-button.terminal-button { transition: none; }

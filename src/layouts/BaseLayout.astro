@@ -1,5 +1,8 @@
 ---
 import "../styles/global.css";
+// Same files global.css loads: preloading them avoids the late font swap on first paint.
+import orbitronFont from "@fontsource-variable/orbitron/files/orbitron-latin-wght-normal.woff2?url";
+import lexendFont from "@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2?url";
 import Navbar from "../components/common/navbar.astro";
 import ScorpionCrawler from "../components/common/scorpion-crawler.astro";
 
@@ -28,6 +31,8 @@ const ContentWrapper = showPortfolioChrome ? "main" : "div";
 		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<link rel="preload" href={orbitronFont} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={lexendFont} as="font" type="font/woff2" crossorigin />
 	</head>
 	<body>
 		{showPortfolioChrome && <Navbar />}
