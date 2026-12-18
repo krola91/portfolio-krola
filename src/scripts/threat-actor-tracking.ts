@@ -14,7 +14,7 @@ export function initThreatActorTracking(root: HTMLElement) {
 	const knownIds = records.map((record) => record.id);
 	const form = query<HTMLFormElement>("[data-actor-filter-form]");
 	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-	let activeModule: "actors" | "vulnerabilities" | null = "actors";
+	let activeModule: "actors" | "vulnerabilities" | null = null;
 	let activeId: string | null = null;
 	let activeReference: string | null = null;
 	let returnFocus: HTMLElement | null = null;

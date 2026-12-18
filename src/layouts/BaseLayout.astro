@@ -31,6 +31,9 @@ const ContentWrapper = showPortfolioChrome ? "main" : "div";
 		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+		<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="preload" href={orbitronFont} as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href={lexendFont} as="font" type="font/woff2" crossorigin />
 	</head>

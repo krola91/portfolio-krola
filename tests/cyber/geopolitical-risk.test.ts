@@ -64,7 +64,7 @@ test("geo routes allow only published top countries and preserve old actor and v
   for (const hash of ["#geopolitics/country/XX", "#geopolitics/country/AU", "#geopolitics/country/US/unknown", "#geopolitics/country/US/defense/extra"]) assert.equal(parseGeoRoute(hash, top).invalidCountry, true);
   assert.equal(parseObservatoryRoute("#geopolitics", ["belan"], top).module, "geopolitics");
   assert.equal(parseObservatoryRoute("#actor/belan/operations", ["belan"], top).module, "actors");
-  assert.equal(parseObservatoryRoute("#records", ["belan"], top).module, "vulnerabilities"); assert.equal(parseObservatoryRoute("", ["belan"], top).module, "actors");
+  assert.equal(parseObservatoryRoute("#records", ["belan"], top).module, "vulnerabilities"); assert.equal(parseObservatoryRoute("", ["belan"], top).module, "vulnerabilities");
 });
 test("orthographic markers on rear hemisphere are hidden and cannot be hit", () => {
   const front = projectGeo(0, 0, { latitude: 0, longitude: 0 }); const rear = projectGeo(0, 180, { latitude: 0, longitude: 0 });

@@ -8,8 +8,10 @@ import "../../styles/cyber-observatory.css";
 import "../../styles/vulnerability-dashboard.css";
 import "../../styles/threat-actors.css";
 import "../../styles/geopolitical-risk.css";
+import "../../styles/geo-dashboard.css";
 import "../../styles/malware-analysis.css";
 import "../../styles/malware-archive.css";
+import "../../styles/malware-horror.css";
 import CommandPalette from "./CommandPalette.astro";
 import CveInspector from "./CveInspector.astro";
 import ExplainerPopover from "./education/ExplainerPopover.astro";
@@ -25,13 +27,13 @@ const health = getDatasetIntegrity(dataset.metadata);
 ---
 
 <section class="observatory" data-observatory>
-	<a class="skip-link" href="#actor-index-title">Skip to active module</a>
+	<a class="skip-link" href="#vulnerability-title">Skip to active module</a>
 	<div class="ambient-grid" aria-hidden="true"></div>
 	<ObservatoryHeader metadata={dataset.metadata} health={health} />
 	<ObservatoryNavigation modules={observatoryModules} />
 	<main class="observatory-main">
-		<div data-module-view="actors"><ThreatActorDashboard /></div>
-		<div data-module-view="vulnerabilities" hidden><VulnerabilityDashboard dataset={dataset} health={health} /></div>
+		<div data-module-view="vulnerabilities"><VulnerabilityDashboard dataset={dataset} health={health} /></div>
+		<div data-module-view="actors" hidden><ThreatActorDashboard /></div>
 		<div data-module-view="geopolitics" hidden><GeopoliticalRiskDashboard /></div>
 		<div data-module-view="malware" hidden><MalwareAnalysisDashboard /></div>
 	</main>

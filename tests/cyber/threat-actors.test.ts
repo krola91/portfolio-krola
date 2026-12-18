@@ -66,7 +66,7 @@ test("deep links restore a dossier, section, index and existing vulnerability an
 	assert.equal(parseActorRoute("#actor/no-such-record", ids).invalidActor, true);
 	assert.equal(parseActorRoute("#actor/belan/not-a-section", ids).section, null);
 	assert.equal(parseActorRoute("#records", ids).module, "vulnerabilities");
-	assert.equal(parseActorRoute("", ids).module, "actors");
+	assert.equal(parseActorRoute("", ids).module, "vulnerabilities");
 	assert.equal(parseActorRoute("#vulnerabilities", ids).module, "vulnerabilities");
 	assert.deepEqual(DOSSIER_SECTIONS, ["overview", "story", "legal", "sources"]);
 	for (const section of ["story", "operations", "associations"]) assert.equal(parseActorRoute(actorHash("yakubets", section), ids).section, "story");
@@ -82,7 +82,8 @@ test("the dossier replaces the old panels and the Home CTA targets vulnerability
 	assert.match(story, /data-assertion=\{paragraph.assertion\}/);
 	assert.match(css, /\.actor-identity \{ position: static; min-width: 0; max-height: none; overflow: visible;/);
 	assert.doesNotMatch(css, /actor-timeline|actor-graph|actor-edge-trace/);
-	assert.match(homeLab, /href="\/cyber-observatory#vulnerabilities"/);
+	// The observatory opens on Vulnerability Intelligence by default, so the bare route also qualifies.
+	assert.match(homeLab, /href="\/cyber-observatory(?:#vulnerabilities)?"/);
 });
 test("user-provided portraits render only from the guarded local image path", () => {
 	for (const actor of ACTORS) {

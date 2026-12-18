@@ -7,9 +7,12 @@ import GeoGlobe from "./GeoGlobe.astro";
 import GeoCountryPanel from "./GeoCountryPanel.astro";
 import ExplainerTrigger from "../education/ExplainerTrigger.astro";
 const summary = summaryJson as GeoSummary;
+const top = summary.countries[0];
+const topTotal = summary.countries.reduce((total, country) => total + country.reportedIncidents, 0);
+const globeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.5 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.5-4-9s1.4-6.5 4-9"/></svg>';
 ---
 <section id="geopolitics" class="geo-dashboard" data-geo-dashboard data-geo-year={summary.coverage.year} data-geo-summary={JSON.stringify(summary.countries.map(({ countryCode, rank, reportedIncidents }) => ({ countryCode, rank, reportedIncidents })))} aria-labelledby="geopolitics-title">
-  <header class="geo-module-header"><div><p class="geo-eyebrow">MODULE / 03 · RESEARCH DATASET</p><h1 id="geopolitics-title" tabindex="-1">GEOPOLITICAL <em>RISK</em></h1><p>EuRepoC {metadata.version} <span> / </span> {summary.coverage.year} <span> / </span> distinct reported incidents</p></div><div class="geo-edition"><span>HISTORICAL DATASET</span><strong>THROUGH {summary.coverage.year}</strong></div></header>
+  <header class="geo-module-header geo-command"><span class="geo-command__mark" aria-hidden="true"><Fragment set:html={globeIcon} /><i></i></span><div class="geo-command__copy"><p class="geo-eyebrow">MODULE / 03 · RESEARCH DATASET</p><h1 id="geopolitics-title" tabindex="-1">GEOPOLITICAL <em>RISK</em></h1><p>EuRepoC {metadata.version} <span> / </span> {summary.coverage.year} <span> / </span> distinct reported incidents</p></div><div class="geo-command__stats">{top && <span class="geo-stat is-red"><small>Top target</small><strong>{top.countryCode} · {top.reportedIncidents}</strong></span>}<span class="geo-stat is-amber"><small>Top {summary.countries.length} incidents</small><strong>{topTotal}</strong></span><div class="geo-edition geo-stat is-lime"><span>HISTORICAL DATASET</span><strong>THROUGH {summary.coverage.year}</strong></div></div></header>
   <div class="geo-command-surface"><GeoCountryRanking countries={summary.countries} year={summary.coverage.year} /><GeoGlobe countries={summary.countries} /></div>
   <p class="geo-route-notice" data-geo-route-notice role="status" hidden></p>
   <div class="geo-bottom-bar"><span>READ THE EVIDENCE. EXPLORE THE DEFENSE.</span><a href="#geo-about-data" data-geo-about-link>ABOUT THE DATA <span aria-hidden="true">↗</span></a></div>
