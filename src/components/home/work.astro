@@ -1,13 +1,13 @@
 ---
 import DesignMockup from "./design-mockup.astro";
 
-type Kind = "enterprise" | "glass" | "neo" | "editorial";
+type Kind = "enterprise" | "glass" | "neo";
 
 const designs: {
 	index: string;
 	kind?: Kind;
-	/** Live client build: real screenshot in the viewport and a link to the site. */
-	live?: { url: string; host: string; shot: string };
+	/** Live build: real screenshots in the viewport (several = they cross-fade) and a link to the site. */
+	live?: { url: string; host: string; shots: string[]; cta?: string };
 	category: string;
 	title: string;
 	description: string;
@@ -50,18 +50,23 @@ const designs: {
 	},
 	{
 		index: "04",
-		kind: "editorial",
-		category: "Editorial experience",
-		title: "High-Impact Editorial",
+		live: {
+			url: "https://juego-leyenda.vercel.app/",
+			host: "juego-leyenda.vercel.app",
+			shots: ["/sources/work-agua-negra.webp", "/sources/work-agua-negra-oni.webp", "/sources/work-agua-negra-apuesta.webp"],
+			cta: "Play now",
+		},
+		category: "Live build / Japanese horror game",
+		title: "Agua Negra",
 		description:
-			"Typography-led digital design focused on fluid scaling, bold layouts, and tailored visual hierarchy. Perfect for storytelling, branding, and content-first experiences.",
-		specs: [["Audience", "Brands & stories"], ["Layout", "Fluid editorial"], ["Type", "Display serif"], ["Motion", "Scroll narrative"]],
-		meters: [["Trust", 7], ["Energy", 8], ["Density", 5]],
-		palette: ["#F2EDE4", "#111111", "#FF4D2E", "#C9C2B4"],
+			"A playable Japanese ghost story in ink, paper and blood red. Five figures wade into black water, a demon notices you, and your soul rides on a game of hangman: six misses allowed, the seventh loses.",
+		specs: [["Audience", "Horror players"], ["Layout", "Scroll legend"], ["Type", "Mincho serif"], ["Motion", "Ink & parallax"]],
+		meters: [["Trust", 5], ["Energy", 9], ["Density", 4]],
+		palette: ["#0B0B0A", "#9C1512", "#D9D7CE", "#A78F69"],
 	},
 	{
 		index: "05",
-		live: { url: "https://puzzle-v3-web.vercel.app/", host: "puzzle-v3-web.vercel.app", shot: "/sources/work-puzzle.webp" },
+		live: { url: "https://puzzle-v3-web.vercel.app/", host: "puzzle-v3-web.vercel.app", shots: ["/sources/work-puzzle.webp"] },
 		category: "Live build / Performance agency",
 		title: "Puzzle Marketing",
 		description:
@@ -72,7 +77,7 @@ const designs: {
 	},
 	{
 		index: "06",
-		live: { url: "https://serendipia-web-two.vercel.app/", host: "serendipia-web-two.vercel.app", shot: "/sources/work-serendipia.webp" },
+		live: { url: "https://serendipia-web-two.vercel.app/", host: "serendipia-web-two.vercel.app", shots: ["/sources/work-serendipia.webp"] },
 		category: "Live build / Digital agency",
 		title: "Serendipia Marketing",
 		description:
@@ -92,14 +97,14 @@ const designs: {
 				<p class="hud-head__kicker hud-label">/02 — Selected work</p>
 				<h2 id="work-title" class="hud-head__title">Different designs, <em>different targets</em></h2>
 			</div>
-			<p class="hud-head__tag hud-label"><span class="hud-dot" aria-hidden="true"></span> 04 directions + 02 live</p>
+			<p class="hud-head__tag hud-label"><span class="hud-dot" aria-hidden="true"></span> 03 directions + 03 live</p>
 			<span class="hud-head__rule" aria-hidden="true"></span>
 		</header>
 
 		<div class="work__intro">
 			<p class="work__lead">Designed around the <span>target</span>, not the trend.</p>
 			<p class="work__sub">
-				Four visual directions and two live client builds, shaped for different audiences, goals and digital contexts. Open a module to inspect its system.
+				Three visual directions and three live builds, from agency sites to a playable game, shaped for different audiences, goals and digital contexts. Open a module to inspect its system.
 			</p>
 			<p class="work__hint hud-label" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> switch module</p>
 		</div>
@@ -146,7 +151,9 @@ const designs: {
 								</span>
 								<div class="deck__viewport">
 									{design.live ? (
-										<img class="deck__shot" src={design.live.shot} width="1200" height="900" alt="" loading="lazy" decoding="async" />
+										design.live.shots.map((shot, scene) => (
+											<img class="deck__shot" style={`--scene:${scene}`} src={shot} width="1200" height="900" alt="" loading="lazy" decoding="async" />
+										))
 									) : (
 										<DesignMockup kind={design.kind!} />
 									)}
@@ -189,7 +196,7 @@ const designs: {
 									</ul>
 									{design.live ? (
 										<a class="terminal-button" href={design.live.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${design.title} website (opens in a new tab)`}>
-											<span class="terminal-button__face"><span aria-hidden="true">&gt;_</span> Live site</span>
+											<span class="terminal-button__face"><span aria-hidden="true">&gt;_</span> {design.live.cta ?? "Live site"}</span>
 										</a>
 									) : (
 										<button class="terminal-button" type="button" aria-label={`Show more about ${design.title}`}>
@@ -584,6 +591,19 @@ const designs: {
 		object-position: top center;
 	}
 
+	/* Extra scenes sit over the first one and take turns while the module is open (up to 3 shots). */
+	.deck__shot + .deck__shot {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+	}
+
+	.deck__panel[data-open="true"] .deck__shot + .deck__shot {
+		animation: deck-scene 13.5s linear calc(var(--scene) * 4.5s) infinite;
+	}
+
+	.deck__viewport:hover .deck__shot { animation-play-state: paused !important; }
+
 	.deck__scan {
 		position: absolute;
 		inset: 0;
@@ -703,6 +723,7 @@ const designs: {
 		margin-left: -4px;
 	}
 
+	@keyframes deck-scene { 0%, 42%, 100% { opacity: 0; } 4%, 38% { opacity: 1; } }
 	@keyframes deck-in { from { opacity: 0; transform: translateY(12px); } }
 	@keyframes meter-on { from { opacity: 0; } }
 	@keyframes deck-scan { from { background-position: 0 -100%, 0 0; } to { background-position: 0 200%, 0 0; } }
@@ -785,6 +806,7 @@ const designs: {
 
 		.deck__panel[data-open="true"] .deck__specs > *,
 		.deck__panel[data-open="true"] .hud-meter > span.is-on,
+		.deck__panel[data-open="true"] .deck__shot + .deck__shot,
 		.deck__panel.is-booting .deck__scan,
 		.deck__panel.is-booting .deck__viewport {
 			animation: none;

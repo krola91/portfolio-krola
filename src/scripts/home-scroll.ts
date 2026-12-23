@@ -130,7 +130,28 @@ if (main && panels.length === 3) {
 				scrollTrigger: { trigger: "#contact", start: "top 70%", once: true },
 			});
 
+			// Stacked modules (tablet & mobile) change the section height when another one opens:
+			// re-measure the pins, or The Lab slides over the last modules before they can be read.
+			const deck = main.querySelector<HTMLElement>("[data-deck]");
+			let deckHeight = deck?.offsetHeight ?? 0;
+			let deckTimer = 0;
+			const deckObserver = new ResizeObserver(() => {
+				window.clearTimeout(deckTimer);
+				deckTimer = window.setTimeout(() => {
+					if (!deck || deck.offsetHeight === deckHeight) return;
+					deckHeight = deck.offsetHeight;
+					ScrollTrigger.refresh();
+					// Refresh re-inserts the pinned section, which replays its CSS intros: skip them to the end.
+					deck.getAnimations({ subtree: true }).forEach((animation) => {
+						if (Number.isFinite(animation.effect?.getComputedTiming().endTime)) animation.finish();
+					});
+				}, 600); // After the module's own intro (~1.1s from the click) has played.
+			});
+			if (deck) deckObserver.observe(deck);
+
 			return () => {
+				window.clearTimeout(deckTimer);
+				deckObserver.disconnect();
 				delete main.dataset.processHold;
 			};
 		}, main);

@@ -1,6 +1,6 @@
 ---
 interface Props {
-	kind: "enterprise" | "glass" | "neo" | "editorial";
+	kind: "enterprise" | "glass" | "neo";
 }
 
 const { kind } = Astro.props;
@@ -73,21 +73,6 @@ const bars = [38, 52, 46, 70, 61, 84, 76];
 				<p>&gt; status: ok<span>_</span></p>
 			</div>
 			<div class="mk-n__stats"><b>99.9</b><b>12ms</b><b>256</b></div>
-		</>
-	)}
-
-	{kind === "editorial" && (
-		<>
-			<div class="mk-ed__top"><span>N°04</span><span>The issue</span><span>2026</span></div>
-			<div class="mk-ed__head">Bold<br /><em>stories</em></div>
-			<div class="mk-ed__cols">
-				<div class="mk-ed__text">
-					<span class="mk-line"></span><span class="mk-line"></span><span class="mk-line mk-line--short"></span>
-					<span class="mk-line"></span><span class="mk-line mk-line--short"></span>
-				</div>
-				<div class="mk-ed__img"></div>
-			</div>
-			<span class="mk-ed__stamp">Read →</span>
 		</>
 	)}
 </div>
@@ -408,86 +393,15 @@ const bars = [38, 52, 46, 70, 61, 84, 76];
 		color: #c1fa0b;
 	}
 
-	/* ---------- editorial ---------- */
-	.mk--editorial {
-		display: grid;
-		grid-template-rows: auto auto 1fr;
-		gap: 2cqw;
-		padding: 3.4cqw;
-		color: #111;
-		background: #f2ede4;
-		font-family: Georgia, "Times New Roman", serif;
-	}
-
-	.mk-ed__top {
-		display: flex;
-		justify-content: space-between;
-		padding-bottom: 1.4cqw;
-		border-bottom: 2px solid #111;
-		font-family: var(--font-mono);
-		font-size: 2.2cqw;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-	}
-
-	.mk-ed__head {
-		font-size: 15cqw;
-		font-weight: 700;
-		line-height: 0.82;
-		letter-spacing: -0.04em;
-		text-transform: uppercase;
-	}
-
-	.mk-ed__head em {
-		color: #ff4d2e;
-		font-weight: 400;
-	}
-
-	.mk-ed__cols {
-		display: grid;
-		grid-template-columns: 1fr 1.2fr;
-		gap: 3cqw;
-		align-items: start;
-	}
-
-	.mk-ed__text {
-		display: grid;
-		gap: 1.6cqw;
-		padding-top: 1cqw;
-	}
-
-	.mk-ed__img {
-		height: 100%;
-		min-height: 12cqw;
-		background:
-			radial-gradient(circle at 30% 40%, #ff4d2e 0 18%, transparent 19%),
-			repeating-linear-gradient(45deg, #111 0 1px, transparent 1px 1.4cqw),
-			#c9c2b4;
-	}
-
-	.mk-ed__stamp {
-		position: absolute;
-		right: 4cqw;
-		bottom: 4cqw;
-		padding: 1.2cqw 2.4cqw;
-		border-radius: 4cqw;
-		color: #f2ede4;
-		background: #111;
-		font-family: var(--font-mono);
-		font-size: 2.4cqw;
-	}
-
 	/* ---------- motion when the direction is open ---------- */
 	:global([data-open="true"]) .mk-e__chart i { animation: mk-grow 900ms var(--hud-ease) var(--d) both; }
 	:global([data-open="true"]) .mk-g__blob--a { animation: mk-drift 9s ease-in-out infinite alternate; }
 	:global([data-open="true"]) .mk-g__blob--b { animation: mk-drift 11s ease-in-out infinite alternate-reverse; }
 	:global([data-open="true"]) .mk-n__wave { animation: mk-trace 2.4s linear infinite; }
-	:global([data-open="true"]) .mk-ed__head { animation: mk-rise 700ms var(--hud-ease) both; }
 
 	@keyframes mk-grow { from { transform: scaleY(0); } }
 	@keyframes mk-drift { to { transform: translate(8cqw, 6cqw) scale(1.15); } }
 	@keyframes mk-trace { from { stroke-dashoffset: 420; } to { stroke-dashoffset: -420; } }
-	@keyframes mk-rise { from { opacity: 0; transform: translateY(4cqw); } }
 
 	@media (prefers-reduced-motion: reduce) {
 		.mk *,
